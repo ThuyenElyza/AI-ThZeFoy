@@ -1,6 +1,6 @@
 {
-  "project": "SIEU AI",
-  "version": "2.2-pro",
+  "project": "ThZeFoy AI Team",
+  "version": "2.3-vip",
   "updated": "2026-12-31",
   "proxy_url": "",
   "default_engine": "auto",
@@ -678,5 +678,7 @@
         "batchGenerateContent"
       ]
     }
-  ]
+  ],
+  "author": "Thuyên",
+  "team": "ThZeFoy AI Team"
 }

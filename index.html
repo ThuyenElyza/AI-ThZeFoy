@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>SIEU AI - 120B Technical Engine</title>
+<title>ThZeFoy AI Team - 120B Technical Engine (VIP)</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.2/marked.min.js"></script>
@@ -16,6 +16,7 @@ html,body{height:100%;width:100%;overflow:hidden;background:#212121}
 .header-left{display:flex;align-items:center;gap:10px;min-width:0}
 .logo-wrap{width:32px;height:32px;flex-shrink:0}
 .header-info{min-width:0}
+.brand-by{font-size:.6em;color:#9ca3af;font-weight:600;margin-top:1px;letter-spacing:.2px;line-height:1.2}
 .header-info h1{font-size:1.05em;font-weight:700;color:#202123;letter-spacing:-.5px}
 .status{font-size:.7em;color:#10a37f;margin-top:2px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}
 .header-right{display:flex;align-items:center;gap:6px;flex-shrink:0}
@@ -158,6 +159,7 @@ textarea{flex:1;border:none;background:transparent;font-size:.95em;resize:none;f
 @media (max-width:768px){
 .engine-select{max-width:102px;font-size:.71em;padding:6px 18px 6px 8px}
 .header{padding:8px 10px}
+.brand-by{font-size:.6em;color:#9ca3af;font-weight:600;margin-top:1px;letter-spacing:.2px;line-height:1.2}
 .header-info h1{font-size:.92em}
 .status{max-width:140px;font-size:.66em}
 .quota-badge{padding:4px 8px;font-size:.76em}
@@ -189,7 +191,7 @@ textarea{flex:1;border:none;background:transparent;font-size:.95em;resize:none;f
 <path d="M11 13 Q11 11 13 11 L19 11 Q21 11 21 13 L21 15 Q21 17 19 17 L15 17 L15 21 Q15 23 13 23 Q11 23 11 21 Z" fill="#fff" opacity=".95"/>
 </svg>
 </div>
-<div class="header-info"><h1>SIEU AI</h1><p class="status" id="ai-status">● Tu dong • San sang</p></div>
+<div class="header-info"><h1>ThZeFoy AI Team</h1><p class="brand-by">Create By Thuyên</p><p class="status" id="ai-status">● Tu dong • San sang</p></div>
 </div>
 <div class="header-right">
 <select id="engine-select" class="engine-select" onchange="setEngine(this.value)" title="Chon bo may AI">
@@ -216,7 +218,7 @@ textarea{flex:1;border:none;background:transparent;font-size:.95em;resize:none;f
 </div>
 <div class="msg-col">
 <div class="content">
-<p>Chao ban! Toi la <strong>SIEU AI</strong> - chay tren <strong>Gemini 4</strong> (Google), du phong Groq 120B.</p>
+<p>Chao ban! Toi la <strong>ThZeFoy AI Team</strong> - chay tren <strong>Gemini 4</strong> (Google), du phong Groq 120B.</p>
 <p>📦 <strong>Doc file nang:</strong> Bam nut <strong>📎</strong> (hoac keo tha) de gui file <code>.zip</code>, <code>.java</code>, <code>.txt</code> va ma nguon lon (tu dong giai nen ZIP ngay tren trinh duyet).</p>
 <p>🌐 <strong>Tu kiem tra web:</strong> Dan bat ky link <code>https://...</code> nao, toi tu dong truy cap, doc noi dung va phan tich loi/code/SEO truc tiep.</p>
 <p>🧠 <strong>Lam nhiem vu thong minh &amp; khong ngat van ban:</strong> Tu dong viet tiep khi cau tra loi dai, co nut <strong>📋 Sao chep</strong> va <strong>⏹ Dung</strong> bat ky luc nao.</p>
@@ -252,8 +254,10 @@ textarea{flex:1;border:none;background:transparent;font-size:.95em;resize:none;f
 <div class="modal-content">
 <div class="modal-header"><h2>📊 Thong tin</h2><button onclick="closeModal('info-modal')" class="close-btn">×</button></div>
 <div class="modal-body">
+<div class="stat-card"><div class="stat-icon">👑</div><div><p class="stat-label">Team</p><p class="stat-value">ThZeFoy AI Team</p></div></div>
+<div class="stat-card"><div class="stat-icon">✍️</div><div><p class="stat-label">Tac gia</p><p class="stat-value">Create By Thuyên</p></div></div>
 <div class="stat-card"><div class="stat-icon">📈</div><div><p class="stat-label">Da dung</p><p class="stat-value"><span id="total-used">0</span> luot</p></div></div>
-<div class="stat-card"><div class="stat-icon">💎</div><div><p class="stat-label">Goi dich vu</p><p class="stat-value">Mien phi • Khong gioi han</p></div></div>
+<div class="stat-card"><div class="stat-icon">💎</div><div><p class="stat-label">Goi dich vu</p><p class="stat-value">VIP • Khong gioi han</p></div></div>
 <div class="stat-card"><div class="stat-icon">🤖</div><div><p class="stat-label">Bo may dang dung</p><p class="stat-value" id="engine-info">Gemini 4</p></div></div>
 <div class="stat-card"><div class="stat-icon">🔌</div><div><p class="stat-label">Ket noi API</p><p class="stat-value" id="conn-info">Chua cau hinh</p></div></div>
 <div class="stat-card"><div class="stat-icon">📦</div><div><p class="stat-label">File da nap trong phien</p><p class="stat-value" id="file-bank-info">0 tep</p></div></div>
@@ -299,7 +303,7 @@ textarea{flex:1;border:none;background:transparent;font-size:.95em;resize:none;f
 <div class="field-label">
 <span>Cloudflare Worker Proxy URL (Tuy chon)</span>
 </div>
-<input id="cfg-proxy-url" type="url" class="field-input" placeholder="https://sieu-ai-proxy.xxx.workers.dev" autocomplete="off" spellcheck="false">
+<input id="cfg-proxy-url" type="url" class="field-input" placeholder="https://thzefoy-ai-team.xxx.workers.dev" autocomplete="off" spellcheck="false">
 <p class="field-hint">Neu ban da deploy <code>worker/worker.js</code> len Cloudflare Workers, dan URL vao day — vua giu bi mat API key, vua ho tro tu kiem tra moi trang web khong vuong CORS.</p>
 </div>
 
@@ -1152,7 +1156,7 @@ smartGuide='\nCHE DO THONG MINH LAM NHIEM VU:\n'+
 }else{
 smartGuide='\nCHE DO NHANH: Tra loi truc dien, ngan gon, chinh xac, di thang vao trong tam.\n';
 }
-return 'Ban la SIEU AI 120B - he thong ky thuat va giai quyet nhiem vu thong minh, chinh xac cao. '+
+return 'Ban la ThZeFoy AI Team (Create By Thuyen) - he thong ky thuat va giai quyet nhiem vu thong minh, chinh xac cao. '+
 'NGUYEN TAC BAT BUOC:\n'+
 '1. Tap trung 100% giai quyet nhiem vu bang facts, data, logic va code chay duoc ngay.\n'+
 '2. KHONG dai dong, KHONG phan xet, KHONG cat ngan giua chung.\n'+
@@ -1970,7 +1974,7 @@ return;
 resetClearBtn();
 userData.chatHistory=[];userData.memoryEmbeddings=[];userData.roleContext='';saveData();
 pendingFiles=[];sessionFileBank=[];renderAttachChips();
-document.getElementById('messages').innerHTML='<div class="message ai"><div class="avatar avatar-ai"><svg viewBox="0 0 32 32" width="20" height="20"><polygon points="16,2 28,9 28,23 16,30 4,23 4,9" fill="#fff" opacity=".95"/><path d="M11 13 Q11 11 13 11 L19 11 Q21 11 21 13 L21 15 Q21 17 19 17 L15 17 L15 21 Q15 23 13 23 Q11 23 11 21 Z" fill="#10a37f"/></svg></div><div class="msg-col"><div class="content"><p>Chao ban! Toi la <strong>SIEU AI</strong>. Hoi toi bat cu dieu gi, dan link web hoac gui file <code>.zip</code>, <code>.java</code>, <code>.txt</code>!</p></div></div></div>';
+document.getElementById('messages').innerHTML='<div class="message ai"><div class="avatar avatar-ai"><svg viewBox="0 0 32 32" width="20" height="20"><polygon points="16,2 28,9 28,23 16,30 4,23 4,9" fill="#fff" opacity=".95"/><path d="M11 13 Q11 11 13 11 L19 11 Q21 11 21 13 L21 15 Q21 17 19 17 L15 17 L15 21 Q15 23 13 23 Q11 23 11 21 Z" fill="#10a37f"/></svg></div><div class="msg-col"><div class="content"><p>Chao ban! Toi la <strong>ThZeFoy AI Team</strong>. Hoi toi bat cu dieu gi, dan link web hoac gui file <code>.zip</code>, <code>.java</code>, <code>.txt</code>!</p></div></div></div>';
 closeModal('info-modal');
 showToast('🗑️ Da xoa lich su chat va file phien.');
 }

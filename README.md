@@ -1,6 +1,21 @@
-# SIEU AI — Gemini 4 & Groq Engine (v2.2 Pro)
+# ThZeFoy AI Team — Gemini 4 & Groq Engine (v2.3 VIP)
+
+**Create By Thuyên** · Team: **ThZeFoy AI Team**
 
 Web chat chay tren **GitHub Pages** voi **Gemini (Google)** va **Groq** lam du phong, khong luu API key trong ma nguon cong khai.
+
+---
+
+## Thong tin ban phat hanh
+
+| Muc | Gia tri |
+|---|---|
+| Ten san pham | ThZeFoy AI Team |
+| Phien ban | 2.3 VIP |
+| Tac gia | Create By Thuyên |
+| Engine | Gemini 4 (primary) → Groq 120B (fallback) |
+| Giao dien | `index.html` (GitHub Pages) + `worker/worker.js` (Cloudflare Worker proxy) |
+| Goi dich vu | VIP • Khong gioi han |
 
 ## Tinh nang noi bat
 
@@ -12,7 +27,7 @@ Web chat chay tren **GitHub Pages** voi **Gemini (Google)** va **Groq** lam du p
 
 ## Cach 1: Dung ngay tren GitHub Pages (khong can server)
 
-1. Mo https://thuyenelyza.github.io/AI-ThZeFoy/
+1. Mo `https://thuyenelyza.github.io/AI-ThZeFoy/` (hoac domain rieng cua ban).
 2. Bam **⚙️** o goc phai -> dan **Gemini API Key** (https://aistudio.google.com/apikey) va/hoac **Groq API Key** (https://console.groq.com/keys).
 3. Bam **🔍 Kiem tra ket noi** -> **💾 Luu cai dat** va bat dau chat.
 
@@ -25,3 +40,32 @@ Web chat chay tren **GitHub Pages** voi **Gemini (Google)** va **Groq** lam du p
    - `GROQ_API_KEY`: Key Groq Console moi
    - *(Tuy chon)* `ALLOWED_ORIGIN`: `https://thuyenelyza.github.io`
 4. Dien URL Worker vao `"proxy_url"` trong `models.json` (hoac trong muc ⚙️ tren web).
+
+Worker mac dinh co ten `thzefoy-ai-team` (xem `worker/wrangler.toml`).
+
+## Cau truc thu muc
+
+```
+index.html            # Toan bo UI + engine goi Gemini/Groq (single-file, khong build)
+models.json           # Cau hinh engine, version, thong tin team/tac gia
+404.html              # Redirect ve index
+worker/worker.js      # Cloudflare Worker: proxy /chat, /fetch-url, kiem tra key
+worker/wrangler.toml  # Cau hinh deploy Worker
+```
+
+## Nhat ky thay doi
+
+### v2.3 VIP — 2026
+- Doi ten san pham: **SIEU AI → ThZeFoy AI Team** toan bo UI, system prompt, Worker User-Agent, `models.json`, `404.html`, `wrangler.toml`.
+- Them dong dinh danh **Create By Thuyên** o header va modal Thong tin (2 the: Team / Tac gia).
+- Nhan goi dich vu hien thi **VIP • Khong gioi han**.
+- Giu nguyen key `localStorage` (`sieuAI_*`) de nguoi dung cu khong mat cau hinh API key / che do da luu.
+
+### v2.2 Pro — 2025
+- Ho tro gui file nang 100MB, giai nen ZIP tren trinh duyet.
+- Tu kiem tra web qua Worker proxy.
+- 3 che do thong minh + tu dong viet tiep khi bi cat van ban.
+
+---
+
+© ThZeFoy AI Team — Create By Thuyên

@@ -1,5 +1,5 @@
 /**
- * SIEU AI — Cloudflare Worker Proxy (Gemini SSE + Groq SSE + Live Web Check)
+ * ThZeFoy AI Team — Cloudflare Worker Proxy (Gemini SSE + Groq SSE + Live Web Check)
  * Giu bi mat GEMINI_API_KEY va GROQ_API_KEY tren Cloudflare Workers
  * de web GitHub Pages goi khong bi lo/khoa API key va co the tu kiem tra web khong vuong CORS.
  *
@@ -179,7 +179,7 @@ export default {
       return jsonResponse(
         {
           ok: true,
-          service: 'sieu-ai-proxy',
+          service: 'thzefoy-ai-team',
           gemini: Boolean(env.GEMINI_API_KEY && env.GEMINI_API_KEY.trim()),
           groq: Boolean(env.GROQ_API_KEY && env.GROQ_API_KEY.trim()),
           webFetch: true,
@@ -227,7 +227,7 @@ export default {
           method: 'GET',
           redirect: 'follow',
           headers: {
-            'User-Agent': 'SIEU-AI-WebInspector/2.2 (+https://github.com/ThuyenElyza/AI-ThZeFoy)',
+            'User-Agent': 'ThZeFoy-AI-Team/2.3 (+https://github.com/ThuyenElyza/AI-ThZeFoy)',
             Accept: 'text/html,application/xhtml+xml,application/json,text/plain;q=0.9,*/*;q=0.5',
           },
           signal: ctrl.signal,
