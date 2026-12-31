@@ -169,16 +169,64 @@ textarea{flex:1;border:none;background:transparent;font-size:.95em;resize:none;f
 .content{font-size:.9em}
 .pill-btn{font-size:.7em;padding:4px 8px}
 }
-/* ===== GEMINI-STYLE MODE TABS (Chat | Nhiệm vụ) ===== */
-.mode-tabs-bar{display:flex;justify-content:center;align-items:center;padding:8px 14px;background:linear-gradient(180deg,#e8f2ff 0%,#f3f8ff 100%);border-bottom:1px solid #dbeafe;flex-shrink:0;z-index:95}
-.mode-tabs{display:inline-flex;align-items:center;gap:6px;padding:3px;border-radius:999px}
-.mode-tab{border:none;background:transparent;color:#111827;font-size:.94em;font-weight:600;padding:8px 22px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .18s ease;letter-spacing:-.1px}
-.mode-tab:hover{background:rgba(255,255,255,.55)}
-.mode-tab.active{background:#fff;color:#0f172a;box-shadow:0 2px 8px rgba(15,23,42,.08)}
+/* ===== GEMINI-STYLE MODE TABS (Chat | Nhiệm vụ) & AUTO-RUN SANDBOX ===== */
+.input-area.mission-mode{background:linear-gradient(180deg,#f5f8ff 0%,#e7efff 100%);border-top-color:#dbeafe}
+.gemini-mode-row{display:flex;justify-content:center;align-items:center;gap:8px;padding:2px 0 4px 0;position:relative}
+.mode-tabs{display:inline-flex;align-items:center;gap:4px;padding:3px;border-radius:999px;background:rgba(219,234,254,.55)}
+.mode-tab{border:none;background:transparent;color:#111827;font-size:.9em;font-weight:600;padding:7px 20px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .18s ease;letter-spacing:-.1px}
+.mode-tab:hover{background:rgba(255,255,255,.6)}
+.mode-tab.active{background:#fff;color:#0f172a;box-shadow:0 2px 10px rgba(15,23,42,.1)}
 .tab-badge{display:none;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#10a37f;color:#fff;font-size:.72em;font-weight:700;align-items:center;justify-content:center}
 .tab-badge.show{display:inline-flex}
 .tab-badge.running{background:#2563eb;animation:pulseBadge 1.4s infinite}
 @keyframes pulseBadge{0%,100%{opacity:1}50%{opacity:.55}}
+.input-area.mission-mode .input-wrapper{background:#fff;border-color:#c7d2fe;box-shadow:0 4px 18px rgba(59,130,246,.1)}
+.input-area.mission-mode .input-wrapper:focus-within{border-color:#4f46e5;box-shadow:0 0 0 3px rgba(79,70,229,.12)}
+.input-area.mission-mode .send-btn:not(.stop-mode){background:linear-gradient(135deg,#2563eb,#4f46e5);box-shadow:0 2px 10px rgba(79,70,229,.35)}
+/* Sandbox Execution Cards (Python / JSON / HTML / Files) */
+.code-head-actions{display:flex;align-items:center;gap:6px}
+.code-run-btn{background:#059669;color:#fff;border:none;padding:4px 10px;border-radius:6px;cursor:pointer;font-size:.95em;font-weight:600;transition:background .15s}
+.code-run-btn:hover{background:#047857}
+.code-run-btn:disabled{opacity:.55;cursor:not-allowed}
+.inline-run-out{border-top:1px solid #333;background:#111827;color:#e5e7eb;padding:10px 12px;font-family:'Courier New',monospace;font-size:.82em;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.inline-run-out.err{color:#fca5a5}
+.inline-run-out.ok{color:#86efac}
+.mission-box{border:1.5px solid #c7d2fe;border-radius:14px;background:#f8faff;padding:12px;margin-bottom:10px}
+.mission-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.mission-title{font-size:.86em;font-weight:700;color:#1e3a8a;display:flex;align-items:center;gap:6px}
+.mission-pill{font-size:.74em;font-weight:700;padding:3px 9px;border-radius:999px;background:#dbeafe;color:#1d4ed8}
+.mission-pill.done{background:#dcfce7;color:#15803d}
+.mission-pill.err{background:#fee2e2;color:#b91c1c}
+.mission-pill.stopped{background:#fef3c7;color:#b45309}
+.mission-steps{display:flex;flex-direction:column;gap:6px}
+.mstep{border:1px solid #e2e8f0;border-radius:10px;background:#fff;overflow:hidden}
+.mstep.running{border-color:#93c5fd;background:#eff6ff}
+.mstep.done{border-color:#bbf7d0}
+.mstep.error{border-color:#fecaca}
+.mstep summary{padding:7px 10px;cursor:pointer;font-size:.82em;font-weight:600;color:#0f172a;display:flex;justify-content:space-between;align-items:center;gap:8px;list-style:none}
+.mstep summary::-webkit-details-marker{display:none}
+.mstep-body{padding:8px 10px;border-top:1px solid #e5e7eb;background:#0f172a;color:#e2e8f0;font-family:'Courier New',monospace;font-size:.78em;line-height:1.5;white-space:pre-wrap;word-break:break-word;max-height:260px;overflow-y:auto}
+.mstep-body.err{color:#fca5a5}
+.html-preview-card{margin:10px 0;border:1.5px solid #cbd5e1;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 3px 12px rgba(15,23,42,.06)}
+.html-preview-bar{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:7px 11px;background:#f1f5f9;border-bottom:1px solid #e2e8f0;font-size:.78em;font-weight:700;color:#0f172a;flex-wrap:wrap}
+.html-preview-btns{display:flex;gap:5px;flex-wrap:wrap}
+.html-preview-btns button{border:1px solid #cbd5e1;background:#fff;color:#334155;font-size:.92em;font-weight:600;padding:3px 8px;border-radius:7px;cursor:pointer}
+.html-preview-btns button:hover{background:#e2e8f0}
+.html-preview-frame{width:100%;height:360px;border:none;display:block;background:#fff}
+.html-preview-frame.tall{height:560px}
+.py-charts{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.py-chart-card{border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;background:#fff;max-width:100%}
+.py-chart-card img{display:block;max-width:100%;height:auto}
+.py-chart-cap{display:flex;justify-content:space-between;align-items:center;padding:5px 10px;background:#f8fafc;font-size:.76em;color:#475569;border-top:1px solid #e2e8f0}
+.ws-files-bar{margin:10px 0;padding:10px 12px;border-radius:12px;background:#f0fdf4;border:1px solid #bbf7d0}
+.ws-files-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px;font-size:.82em;font-weight:700;color:#065f46;flex-wrap:wrap}
+.ws-files-list{display:flex;flex-wrap:wrap;gap:6px}
+.ws-file-btn{border:1px solid #86efac;background:#fff;color:#14532d;padding:5px 10px;border-radius:8px;font-size:.78em;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.ws-file-btn:hover{background:#dcfce7}
+.ws-zip-btn{border:none;background:#10a37f;color:#fff;padding:5px 11px;border-radius:8px;font-size:.9em;font-weight:700;cursor:pointer}
+.ws-zip-btn:hover{background:#0d8c6f}
+.chat-area{padding-bottom:205px}
+@media (max-width:768px){.chat-area{padding-bottom:215px}.mode-tab{padding:6px 16px;font-size:.84em}.html-preview-frame{height:300px}}
 /* ===== NHIEM VU WORKSPACE ===== */
 .tasks-area{display:none;flex:1;overflow-y:auto;padding:18px 16px 40px 16px;background:linear-gradient(180deg,#f6faff 0%,#ffffff 160px);-webkit-overflow-scrolling:touch}
 .tasks-area.active{display:block}
@@ -298,13 +346,6 @@ textarea{flex:1;border:none;background:transparent;font-size:.95em;resize:none;f
 </div>
 </header>
 
-<nav class="mode-tabs-bar" aria-label="Che do lam viec">
-<div class="mode-tabs" role="tablist">
-<button type="button" id="tab-chat" class="mode-tab active" role="tab" aria-selected="true" onclick="switchMainTab('chat')">Chat</button>
-<button type="button" id="tab-tasks" class="mode-tab" role="tab" aria-selected="false" onclick="switchMainTab('tasks')">Nhiệm vụ<span id="tasks-tab-badge" class="tab-badge"></span></button>
-</div>
-</nav>
-
 <div class="chat-area" id="chat-area">
 <div id="setup-banner" class="setup-banner">
 <span>🔑 <strong>Chua cau hinh API Key hoac Proxy.</strong> Nhap Gemini/Groq API Key (luu rieng trong trinh duyet) hoac URL Cloudflare Worker de bat dau chat.</span>
@@ -333,10 +374,11 @@ textarea{flex:1;border:none;background:transparent;font-size:.95em;resize:none;f
 <div class="tasks-wrap">
 <div class="task-hero">
 <div>
-<h2>✨ Nhiệm vụ tự động</h2>
-<p>Giao mục tiêu lớn hoặc lên lịch định kỳ — AI tự lập kế hoạch từng bước, kiểm tra web, đọc file <code>.zip/.java/.txt</code> và tổng hợp báo cáo hoàn chỉnh.</p>
+<h2>✨ Quản lý &amp; Hẹn giờ Nhiệm vụ</h2>
+<p>Tạo lịch chạy định kỳ hoặc chạy lại các nhiệm vụ đã lưu (hỗ trợ tự cài Python, chạy JSON/HTML, kiểm tra web và đọc <code>.zip/.java/.txt</code>).</p>
 </div>
 <div class="task-hero-stats">
+<button type="button" class="task-btn task-btn-ghost" onclick="closeTasksManager()">← Quay lại Chat / Nhiệm vụ</button>
 <span class="task-mini-stat" id="task-stat-total">📋 0 nhiệm vụ</span>
 <span class="task-mini-stat" id="task-stat-sched">⏰ 0 hẹn giờ</span>
 </div>
@@ -406,10 +448,18 @@ textarea{flex:1;border:none;background:transparent;font-size:.95em;resize:none;f
 
 <div class="input-area" id="chat-input-area">
 <div class="input-stack">
+<div class="gemini-mode-row">
+<div class="mode-tabs" role="tablist" aria-label="Che do Chat hoac Nhiem vu">
+<button type="button" id="tab-chat" class="mode-tab active" role="tab" aria-selected="true" onclick="switchMainTab('chat')">Chat</button>
+<button type="button" id="tab-tasks" class="mode-tab" role="tab" aria-selected="false" onclick="switchMainTab('tasks')">Nhiệm vụ<span id="tasks-tab-badge" class="tab-badge"></span></button>
+</div>
+</div>
 <div class="feature-bar">
-<button type="button" id="pill-web" class="pill-btn on" onclick="toggleWebCheck()" title="Tu dong truy cap URL &amp; tim kiem web">🌐 Kiem tra web: BAT</button>
+<button type="button" id="pill-py" class="pill-btn" onclick="preinstallPython()" title="Tu dong cai moi truong Python 3 + pip ngay tren trinh duyet">🐍 Python: Tu cai</button>
+<button type="button" id="pill-web" class="pill-btn on" onclick="toggleWebCheck()" title="Tu dong truy cap URL &amp; tim kiem web">🌐 Web: BAT</button>
 <button type="button" id="pill-smart" class="pill-btn on" onclick="cycleSmartMode()" title="Doi muc do suy luan &amp; lam nhiem vu">🧠 Thong minh</button>
 <button type="button" id="pill-cont" class="pill-btn on" onclick="toggleAutoContinue()" title="Tu dong viet tiep, khong cat dut van ban hay code">∞ Khong ngat: BAT</button>
+<button type="button" id="pill-sched" class="pill-btn" onclick="openTasksManager()" title="Mo quan ly lich hen gio va danh sach nhiem vu">⏰ Lich &amp; DS</button>
 </div>
 <div id="attach-list" class="attach-list"></div>
 <div class="input-wrapper">
@@ -1180,6 +1230,20 @@ var head=document.createElement('div');
 head.className='code-head';
 var span=document.createElement('span');
 span.textContent=lang;
+var acts=document.createElement('div');
+acts.className='code-head-actions';
+var lowerLang=String(lang||'').toLowerCase();
+if(lowerLang==='python'||lowerLang==='py'||lowerLang==='html'||lowerLang==='htm'||lowerLang==='json'){
+var runBtn=document.createElement('button');
+runBtn.type='button';
+runBtn.className='code-run-btn';
+runBtn.textContent=(lowerLang==='html'||lowerLang==='htm')?'▶️ Xem HTML':(lowerLang==='json'?'✅ Test JSON':'▶️ Chay Python');
+runBtn.onclick=function(){
+var rawCode=codeEl?codeEl.textContent:pre.textContent;
+runInlineCodeBlock(lowerLang,rawCode,wrap,runBtn);
+};
+acts.appendChild(runBtn);
+}
 var btn=document.createElement('button');
 btn.type='button';
 btn.className='code-copy-btn';
@@ -1190,8 +1254,9 @@ copyToClipboard(rawCode).then(function(){
 flashCopied(btn,'✅ Da copy','📋 Copy');
 }).catch(function(){showToast('❌ Khong sao chep duoc');});
 };
+acts.appendChild(btn);
 head.appendChild(span);
-head.appendChild(btn);
+head.appendChild(acts);
 pre.parentNode.insertBefore(wrap,pre);
 wrap.appendChild(head);
 wrap.appendChild(pre);
@@ -1980,6 +2045,11 @@ var aiShell=createMessageShell('ai');
 aiShell.contentEl.innerHTML='<div class="typing"><div class="dots"><span></span><span></span><span></span></div><span>Dang chuan bi...</span></div>';
 scrollToBottom();
 
+if(activeMainTab==='tasks'&&!tasksManagerOpen){
+runAutonomousMission(message,filesForThisTurn,attached,aiShell,runId,activeAbortCtrl?activeAbortCtrl.signal:undefined);
+return;
+}
+
 var webReports=[];
 var liveRenderer=null;
 
@@ -2178,8 +2248,1002 @@ refreshStatus();
 }catch(e){}
 }
 
+/* ===== HE THONG TU DONG CHAY PYTHON (PYODIDE) + JSON + HTML SANDBOX + AGENT TU DONG ===== */
+var PYODIDE_INDEX_URL='https://cdn.jsdelivr.net/pyodide/v0.27.2/full/';
+var pyodideInstance=null;
+var pyodideLoadingPromise=null;
+var pyInstalledPkgs={};
+var htmlErrorListeners={};
+var htmlPreviewSeq=0;
+var missionWorkspaces={};
+var missionWsSeq=0;
+
+var PY_PKG_ALIASES={
+bs4:'beautifulsoup4',
+PIL:'pillow',
+yaml:'pyyaml',
+sklearn:'scikit-learn',
+cv2:'opencv-python',
+Crypto:'pycryptodome',
+dotenv:'python-dotenv',
+dateutil:'python-dateutil',
+docx:'python-docx',
+pptx:'python-pptx',
+fitz:'pymupdf',
+jwt:'pyjwt'
+};
+
+window.addEventListener('message',function(ev){
+var d=ev&&ev.data;
+if(d&&d.type==='sieu_html_err'&&d.id&&htmlErrorListeners[d.id]){
+htmlErrorListeners[d.id](String(d.msg||'JS Error'));
+}
+});
+
+function updatePyPill(state,label){
+var el=document.getElementById('pill-py');
+if(!el)return;
+if(state==='ready'){
+el.className='pill-btn on';
+el.textContent=label||'🐍 Python 3.12 ✓';
+}else if(state==='loading'){
+el.className='pill-btn deep';
+el.textContent=label||'🐍 Dang cai Python...';
+}else if(state==='error'){
+el.className='pill-btn';
+el.textContent=label||'🐍 Python: Loi cai';
+}else{
+el.className='pill-btn';
+el.textContent=label||'🐍 Python: Tu cai';
+}
+}
+
+function loadScriptOnce(src){
+return new Promise(function(resolve,reject){
+if(document.querySelector('script[data-dyn-src="'+src+'"]')){
+if(typeof loadPyodide==='function'){resolve();return;}
+}
+var s=document.createElement('script');
+s.src=src;
+s.async=true;
+s.setAttribute('data-dyn-src',src);
+s.onload=function(){resolve();};
+s.onerror=function(){reject(new Error('Khong tai duoc '+src));};
+document.head.appendChild(s);
+});
+}
+
+var PY_HARNESS_CODE=[
+'import sys, io, os, json, base64, traceback, mimetypes',
+'os.makedirs("/workspace", exist_ok=True)',
+'os.chdir("/workspace")',
+'os.environ["MPLBACKEND"] = "Agg"',
+'',
+'def _sieu_exec(code_str):',
+'    os.makedirs("/workspace", exist_ok=True)',
+'    os.chdir("/workspace")',
+'    before_files = {}',
+'    for root, _, fnames in os.walk("/workspace"):',
+'        for fn in fnames:',
+'            p = os.path.join(root, fn)',
+'            try:',
+'                st = os.stat(p)',
+'                before_files[p] = (st.st_mtime_ns, st.st_size)',
+'            except Exception:',
+'                pass',
+'    out_buf = io.StringIO()',
+'    err_buf = io.StringIO()',
+'    old_out, old_err = sys.stdout, sys.stderr',
+'    sys.stdout, sys.stderr = out_buf, err_buf',
+'    charts = []',
+'    def _capture_figs():',
+'        if "matplotlib.pyplot" in sys.modules:',
+'            try:',
+'                _plt = sys.modules["matplotlib.pyplot"]',
+'                for _num in list(_plt.get_fignums()):',
+'                    _fig = _plt.figure(_num)',
+'                    _cpath = f"/workspace/chart_{len(charts)+1}.png"',
+'                    _fig.savefig(_cpath, dpi=140, bbox_inches="tight")',
+'                    charts.append(_cpath)',
+'                _plt.close("all")',
+'            except Exception:',
+'                pass',
+'    err_text = ""',
+'    missing_mod = ""',
+'    ok = True',
+'    ns = {"__name__": "__main__", "__file__": "/workspace/main.py"}',
+'    try:',
+'        compiled = compile(code_str, "/workspace/main.py", "exec")',
+'        exec(compiled, ns)',
+'        _capture_figs()',
+'    except ModuleNotFoundError as mnf:',
+'        ok = False',
+'        missing_mod = getattr(mnf, "name", "") or ""',
+'        err_text = traceback.format_exc()',
+'    except Exception:',
+'        ok = False',
+'        err_text = traceback.format_exc()',
+'    finally:',
+'        sys.stdout, sys.stderr = old_out, old_err',
+'    changed_files = []',
+'    for root, _, fnames in os.walk("/workspace"):',
+'        for fn in fnames:',
+'            p = os.path.join(root, fn)',
+'            rel = os.path.relpath(p, "/workspace").replace("\\\\", "/")',
+'            if rel.startswith(".") or "/__pycache__/" in ("/" + rel):',
+'                continue',
+'            try:',
+'                st = os.stat(p)',
+'                sig = (st.st_mtime_ns, st.st_size)',
+'                if p not in before_files or before_files[p] != sig or p in charts:',
+'                    if st.st_size > 4 * 1024 * 1024:',
+'                        continue',
+'                    with open(p, "rb") as fp:',
+'                        raw = fp.read()',
+'                    ext = os.path.splitext(rel)[1].lower()',
+'                    if ext in (".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg"):',
+'                        mime = mimetypes.guess_type(rel)[0] or "image/png"',
+'                        changed_files.append({"name": rel, "isImage": True, "mime": mime, "dataUrl": f"data:{mime};base64," + base64.b64encode(raw).decode("ascii"), "size": len(raw)})',
+'                    elif ext in (".zip", ".pdf", ".xlsx", ".docx", ".bin"):',
+'                        mime = mimetypes.guess_type(rel)[0] or "application/octet-stream"',
+'                        changed_files.append({"name": rel, "isBinary": True, "mime": mime, "b64": base64.b64encode(raw).decode("ascii"), "size": len(raw)})',
+'                    else:',
+'                        try:',
+'                            txt = raw.decode("utf-8")',
+'                            changed_files.append({"name": rel, "isImage": False, "content": txt[:250000], "size": len(raw)})',
+'                        except Exception:',
+'                            changed_files.append({"name": rel, "isBinary": True, "mime": "application/octet-stream", "b64": base64.b64encode(raw).decode("ascii"), "size": len(raw)})',
+'            except Exception:',
+'                pass',
+'    return json.dumps({',
+'        "ok": ok,',
+'        "stdout": out_buf.getvalue()[:30000],',
+'        "stderr": err_buf.getvalue()[:15000],',
+'        "error": err_text[:15000],',
+'        "missingModule": missing_mod,',
+'        "files": changed_files',
+'    })'
+].join('\n');
+
+function ensurePyodide(onStatus){
+if(pyodideInstance)return Promise.resolve(pyodideInstance);
+if(pyodideLoadingPromise)return pyodideLoadingPromise;
+updatePyPill('loading','🐍 Dang tu cai Python...');
+if(onStatus)onStatus('🐍 Dang tu cai moi truong Python 3.12 + micropip (chi 1 lan dau)...');
+pyodideLoadingPromise=loadScriptOnce(PYODIDE_INDEX_URL+'pyodide.js').then(function(){
+if(typeof loadPyodide!=='function')throw new Error('Khong khoi tao duoc Pyodide');
+return loadPyodide({indexURL:PYODIDE_INDEX_URL});
+}).then(function(py){
+if(onStatus)onStatus('📦 Dang cai dat micropip (trinh cai goi Python)...');
+return py.loadPackage('micropip').then(function(){
+return py.runPythonAsync(PY_HARNESS_CODE).then(function(){
+pyodideInstance=py;
+updatePyPill('ready','🐍 Python 3.12 ✓');
+return py;
+});
+});
+}).catch(function(err){
+pyodideLoadingPromise=null;
+updatePyPill('error','🐍 Python: Thu lai');
+throw err;
+});
+return pyodideLoadingPromise;
+}
+
+function preinstallPython(){
+if(pyodideInstance){showToast('🐍 Python 3.12 + micropip da san sang!');return;}
+showToast('🐍 Dang tu dong cai moi truong Python 3.12 + pip...');
+ensurePyodide(function(st){refreshStatus('● '+escapeHtml(st),'#2563eb');}).then(function(){
+refreshStatus();
+showToast('✅ Da cai xong Python 3.12 + micropip tren trinh duyet!');
+}).catch(function(e){
+refreshStatus();
+showToast('❌ Loi cai Python: '+(e&&e.message||'Kiem tra mang'));
+});
+}
+
+function normalizePkgName(raw){
+var name=String(raw||'').trim().replace(/^['"]|['"]$/g,'');
+if(!name)return '';
+var base=name.split(/[=<>!~\[]/)[0].trim();
+return PY_PKG_ALIASES[base]||name;
+}
+
+function installPythonPackages(pkgList,onStatus){
+var cleaned=[];
+(pkgList||[]).forEach(function(p){
+var n=normalizePkgName(p);
+if(n&&!pyInstalledPkgs[n]&&cleaned.indexOf(n)<0)cleaned.push(n);
+});
+if(!cleaned.length)return Promise.resolve({ok:true,installed:[],logs:'Tat ca thu vien da co san.'});
+return ensurePyodide(onStatus).then(function(py){
+var installed=[],failed=[];
+var idx=0;
+function nextPkg(){
+if(idx>=cleaned.length){
+return Promise.resolve({
+ok:failed.length===0,
+installed:installed,
+failed:failed,
+logs:(installed.length?('Da cai: '+installed.join(', ')):'')+(failed.length?('\nKhong cai duoc: '+failed.join('; ')):'')
+});
+}
+var pkg=cleaned[idx++];
+if(onStatus)onStatus('📦 Dang tu cai thu vien Python: '+pkg+'...');
+return py.loadPackage(pkg).then(function(){
+pyInstalledPkgs[pkg]=true;
+installed.push(pkg);
+return nextPkg();
+}).catch(function(){
+var mp=py.pyimport('micropip');
+return mp.install(pkg).then(function(){
+pyInstalledPkgs[pkg]=true;
+installed.push(pkg);
+return nextPkg();
+}).catch(function(e2){
+failed.push(pkg+' ('+(e2&&e2.message||'khong ho tro WebAssembly')+')');
+return nextPkg();
+});
+});
+}
+return nextPkg();
+});
+}
+
+function writeTextToPyodideFs(py,relPath,content){
+var safeRel=String(relPath||'file.txt').replace(/^\/+/,'').replace(/\.\.\//g,'');
+var full='/workspace/'+safeRel;
+var parts=full.split('/').filter(Boolean);
+var cur='';
+for(var i=0;i<parts.length-1;i++){
+cur+='/'+parts[i];
+try{py.FS.mkdir(cur);}catch(e){}
+}
+py.FS.writeFile(full,String(content||''),{encoding:'utf8'});
+}
+
+function syncWorkspaceToPyodide(py,filesForTurn,workspace){
+try{py.FS.mkdir('/workspace');}catch(e){}
+(filesForTurn||[]).forEach(function(f){
+if(f.isZip&&Array.isArray(f.files)){
+f.files.forEach(function(inner){
+try{writeTextToPyodideFs(py,inner.path,inner.content);}catch(e){}
+});
+}else if(f&&f.name&&typeof f.content==='string'){
+var rawBody=f.content.replace(/^=== FILE:[^\n]*===\n/,'');
+try{writeTextToPyodideFs(py,f.name,rawBody);}catch(e){}
+}
+});
+if(workspace){
+Object.keys(workspace).forEach(function(name){
+var item=workspace[name];
+if(item&&!item.isImage&&!item.isBinary&&typeof item.content==='string'){
+try{writeTextToPyodideFs(py,name,item.content);}catch(e){}
+}
+});
+}
+}
+
+function runPythonSandbox(code,opts){
+opts=opts||{};
+var onStatus=opts.onStatus||function(){};
+var filesForTurn=opts.files||[];
+var workspace=opts.workspace||{};
+var autoRetries=0;
+var triedMods={};
+
+return ensurePyodide(onStatus).then(function(py){
+syncWorkspaceToPyodide(py,filesForTurn,workspace);
+if(opts.filename){
+try{writeTextToPyodideFs(py,opts.filename,code);}catch(e){}
+workspace[opts.filename]={name:opts.filename,content:code,size:code.length};
+}
+onStatus('📦 Dang kiem tra & nap thu vien import...');
+return py.loadPackagesFromImports(code).catch(function(){}).then(function(){
+function execAttempt(){
+onStatus('▶️ Dang chay code Python 3...');
+py.globals.set('_sieu_code_input',code);
+return py.runPythonAsync('_sieu_exec(_sieu_code_input)').then(function(rawJson){
+var res=JSON.parse(String(rawJson||'{}'));
+if(!res.ok&&res.missingModule&&autoRetries<3&&!triedMods[res.missingModule]){
+triedMods[res.missingModule]=true;
+autoRetries++;
+var pkg=normalizePkgName(res.missingModule.split('.')[0]);
+onStatus('📦 Thieu module "'+res.missingModule+'" → Dang tu dong pip install '+pkg+'...');
+return installPythonPackages([pkg],onStatus).then(function(inst){
+if(inst.installed&&inst.installed.length){
+return execAttempt();
+}
+res.autoInstallNote='Da thu tu cai '+pkg+' nhung that bai: '+inst.logs;
+return res;
+});
+}
+if(Array.isArray(res.files)){
+res.files.forEach(function(f){workspace[f.name]=f;});
+}
+return res;
+});
+}
+return execAttempt();
+});
+});
+}
+
+function runJsonSandbox(rawText,filename,workspace){
+var fname=filename||'data.json';
+var cleaned=String(rawText||'').trim();
+try{
+var parsed=JSON.parse(cleaned);
+var formatted=JSON.stringify(parsed,null,2);
+var kind=Array.isArray(parsed)?('Array ('+parsed.length+' phan tu)'):(parsed&&typeof parsed==='object'?('Object ('+Object.keys(parsed).length+' khoa: '+Object.keys(parsed).slice(0,8).join(', ')+(Object.keys(parsed).length>8?', ...':'')+')'):typeof parsed);
+if(workspace)workspace[fname]={name:fname,content:formatted,size:formatted.length};
+return {ok:true,filename:fname,formatted:formatted,summary:'JSON hop le • '+kind+' • '+formatBytes(formatted.length),error:''};
+}catch(e){
+return {ok:false,filename:fname,formatted:cleaned,summary:'',error:'Loi cu phap JSON: '+(e&&e.message||'khong hop le')};
+}
+}
+
+function buildHtmlPreviewSrcdoc(rawHtml,previewId){
+var probe='<script>(function(){var pid='+JSON.stringify(previewId)+';function s(m){try{parent.postMessage({type:"sieu_html_err",id:pid,msg:String(m)},"*");}catch(e){}}window.addEventListener("error",function(e){s((e.message||"Error")+(e.lineno?" (dong "+e.lineno+")":""));});window.addEventListener("unhandledrejection",function(e){s("PromiseError: "+(e.reason&&e.reason.message||e.reason||"loi"));});var ce=console.error;console.error=function(){try{s(Array.prototype.slice.call(arguments).map(String).join(" "));}catch(e){}if(ce)ce.apply(console,arguments);};})();<\/script>';
+if(/<head[^>]*>/i.test(rawHtml)){
+return rawHtml.replace(/<head[^>]*>/i,function(m){return m+probe;});
+}
+return '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+probe+'</head><body>'+rawHtml+'</body></html>';
+}
+
+function createHtmlPreviewElement(rawHtml,filename,previewId){
+var card=document.createElement('div');
+card.className='html-preview-card';
+var bar=document.createElement('div');
+bar.className='html-preview-bar';
+bar.innerHTML='<span>🌐 Xem truoc truc tiep: '+escapeHtml(filename||'preview.html')+'</span>';
+var btns=document.createElement('div');
+btns.className='html-preview-btns';
+
+var tallBtn=document.createElement('button');
+tallBtn.type='button';
+tallBtn.textContent='↕ Mo rong';
+var openBtn=document.createElement('button');
+openBtn.type='button';
+openBtn.textContent='↗ Tab moi';
+var dlBtn=document.createElement('button');
+dlBtn.type='button';
+dlBtn.textContent='💾 Tai HTML';
+var cpBtn=document.createElement('button');
+cpBtn.type='button';
+cpBtn.textContent='📋 Copy';
+
+var iframe=document.createElement('iframe');
+iframe.className='html-preview-frame';
+iframe.setAttribute('sandbox','allow-scripts allow-forms allow-modals allow-downloads');
+iframe.srcdoc=buildHtmlPreviewSrcdoc(rawHtml,previewId);
+
+tallBtn.onclick=function(){
+iframe.classList.toggle('tall');
+tallBtn.textContent=iframe.classList.contains('tall')?'↕ Thu gon':'↕ Mo rong';
+};
+openBtn.onclick=function(){
+var blob=new Blob([rawHtml],{type:'text/html;charset=utf-8'});
+var u=URL.createObjectURL(blob);
+window.open(u,'_blank','noopener');
+setTimeout(function(){URL.revokeObjectURL(u);},15000);
+};
+dlBtn.onclick=function(){downloadSingleWorkspaceFile({name:filename||'index.html',content:rawHtml});};
+cpBtn.onclick=function(){copyToClipboard(rawHtml).then(function(){flashCopied(cpBtn,'✅ Da copy','📋 Copy');});};
+
+btns.appendChild(tallBtn);
+btns.appendChild(openBtn);
+btns.appendChild(dlBtn);
+btns.appendChild(cpBtn);
+bar.appendChild(btns);
+card.appendChild(bar);
+card.appendChild(iframe);
+return card;
+}
+
+function runHtmlSandbox(rawHtml,filename,workspace,mountEl){
+var fname=filename||'index.html';
+if(workspace)workspace[fname]={name:fname,content:rawHtml,size:rawHtml.length};
+var pid='hp_'+(++htmlPreviewSeq);
+var errs=[];
+htmlErrorListeners[pid]=function(msg){
+if(errs.length<8&&errs.indexOf(msg)<0)errs.push(msg);
+};
+var card=createHtmlPreviewElement(rawHtml,fname,pid);
+if(mountEl){mountEl.appendChild(card);}
+return new Promise(function(resolve){
+setTimeout(function(){
+delete htmlErrorListeners[pid];
+resolve({
+ok:errs.length===0,
+filename:fname,
+runtimeErrors:errs,
+cardEl:card
+});
+},900);
+});
+}
+
+function downloadSingleWorkspaceFile(f){
+if(!f)return;
+var blob;
+if(f.isImage&&f.dataUrl){
+var parts=f.dataUrl.split(',');
+var bin=atob(parts[1]||'');
+var arr=new Uint8Array(bin.length);
+for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+blob=new Blob([arr],{type:f.mime||'image/png'});
+}else if(f.isBinary&&f.b64){
+var bin2=atob(f.b64);
+var arr2=new Uint8Array(bin2.length);
+for(var j=0;j<bin2.length;j++)arr2[j]=bin2.charCodeAt(j);
+blob=new Blob([arr2],{type:f.mime||'application/octet-stream'});
+}else{
+blob=new Blob([String(f.content||'')],{type:'text/plain;charset=utf-8'});
+}
+var u=URL.createObjectURL(blob);
+var a=document.createElement('a');
+a.href=u;a.download=String(f.name||'output.txt').split('/').pop();
+document.body.appendChild(a);a.click();document.body.removeChild(a);
+setTimeout(function(){URL.revokeObjectURL(u);},2000);
+showToast('💾 Da tai '+a.download);
+}
+
+function downloadWorkspaceZip(wsId){
+var ws=missionWorkspaces[wsId];
+if(!ws||typeof JSZip==='undefined'){showToast('Khong tao duoc file ZIP.');return;}
+var zip=new JSZip();
+var count=0;
+Object.keys(ws).forEach(function(k){
+var f=ws[k];
+if(!f)return;
+count++;
+if(f.isImage&&f.dataUrl){
+zip.file(f.name,f.dataUrl.split(',')[1]||'',{base64:true});
+}else if(f.isBinary&&f.b64){
+zip.file(f.name,f.b64,{base64:true});
+}else{
+zip.file(f.name,String(f.content||''));
+}
+});
+if(!count){showToast('Chua co tep nao de nen ZIP.');return;}
+zip.generateAsync({type:'blob'}).then(function(blob){
+var u=URL.createObjectURL(blob);
+var a=document.createElement('a');
+a.href=u;a.download='thzefoy-nhiem-vu.zip';
+document.body.appendChild(a);a.click();document.body.removeChild(a);
+setTimeout(function(){URL.revokeObjectURL(u);},3000);
+showToast('📦 Da tai thzefoy-nhiem-vu.zip ('+count+' tep)');
+});
+}
+
+/* Chay nhanh 1 cham cho khung code python / html / json ngay trong Chat */
+function runInlineCodeBlock(lang,rawCode,wrapEl,btn){
+var oldOut=wrapEl.querySelector('.inline-run-out');if(oldOut)oldOut.remove();
+var oldPrev=wrapEl.querySelector('.html-preview-card');if(oldPrev)oldPrev.remove();
+var oldCharts=wrapEl.querySelector('.py-charts');if(oldCharts)oldCharts.remove();
+
+if(lang==='json'){
+var jr=runJsonSandbox(rawCode,'data.json',null);
+var out=document.createElement('div');
+out.className='inline-run-out '+(jr.ok?'ok':'err');
+out.textContent=jr.ok?('✅ '+jr.summary+'\n\n'+jr.formatted.slice(0,4000)):('❌ '+jr.error);
+wrapEl.appendChild(out);
+return;
+}
+if(lang==='html'||lang==='htm'){
+var pid='hp_'+(++htmlPreviewSeq);
+var card=createHtmlPreviewElement(rawCode,'preview.html',pid);
+wrapEl.appendChild(card);
+return;
+}
+if(lang==='python'||lang==='py'){
+if(btn){btn.disabled=true;btn.textContent='⏳ Dang chay...';}
+var outEl=document.createElement('div');
+outEl.className='inline-run-out';
+outEl.textContent='🐍 Dang khoi dong / cai Python 3...';
+wrapEl.appendChild(outEl);
+var tmpWs={};
+runPythonSandbox(rawCode,{
+files:sessionFileBank.slice(-3),
+workspace:tmpWs,
+onStatus:function(st){outEl.textContent=st;}
+}).then(function(res){
+var txt='';
+if(res.stdout)txt+=res.stdout;
+if(res.stderr)txt+=(txt?'\n':'')+res.stderr;
+if(res.error)txt+=(txt?'\n':'')+res.error;
+if(!txt)txt=res.ok?'✅ Chay xong (khong co stdout).':'❌ Loi chay Python.';
+outEl.className='inline-run-out '+(res.ok?'ok':'err');
+outEl.textContent=txt;
+var imgs=(res.files||[]).filter(function(f){return f.isImage&&f.dataUrl;});
+if(imgs.length){
+var ch=document.createElement('div');
+ch.className='py-charts';
+imgs.forEach(function(im){
+var cc=document.createElement('div');cc.className='py-chart-card';
+cc.innerHTML='<img src="'+im.dataUrl+'" alt="'+escapeHtml(im.name)+'"><div class="py-chart-cap"><span>🖼️ '+escapeHtml(im.name)+'</span></div>';
+ch.appendChild(cc);
+});
+wrapEl.appendChild(ch);
+}
+if(btn){btn.disabled=false;btn.textContent='▶️ Chay Python';}
+}).catch(function(err){
+outEl.className='inline-run-out err';
+outEl.textContent='❌ '+(err&&err.message||'Loi chay Python');
+if(btn){btn.disabled=false;btn.textContent='▶️ Chay Python';}
+});
+}
+}
+
+/* ===== PHAN TICH TOOL BLOCK & VONG LAP AGENT TU DONG (NHIEM VU) ===== */
+function extractFilenameHint(body,defaultName){
+var lines=String(body||'').split('\n');
+var first=(lines[0]||'').trim();
+var m=first.match(/^(?:#|\/\/|<!--)\s*filename\s*:\s*([^\s>]+)\s*(?:-->)?$/i);
+if(m&&m[1]){
+return {filename:m[1].trim(),content:lines.slice(1).join('\n')};
+}
+return {filename:defaultName,content:String(body||'')};
+}
+
+function parseToolBlocks(text,allowStandardFallback){
+var tools=[];
+var re=/```([a-zA-Z0-9_:\-]+)\s*\n([\s\S]*?)```/g;
+var m;
+while((m=re.exec(String(text||'')))!==null){
+var tag=m[1].toLowerCase().trim();
+var body=m[2];
+if(tag.indexOf('tool:')===0){
+var kind=tag.slice(5);
+if(kind==='py')kind='python';
+if(kind==='htm')kind='html';
+if(kind==='install')kind='pip';
+if(kind==='file')kind='write_file';
+tools.push({kind:kind,raw:body});
+}
+}
+if(!tools.length&&allowStandardFallback){
+re.lastIndex=0;
+while((m=re.exec(String(text||'')))!==null){
+var t2=m[1].toLowerCase().trim();
+var b2=m[2];
+if(t2==='python'||t2==='py')tools.push({kind:'python',raw:b2});
+else if(t2==='json')tools.push({kind:'json',raw:b2});
+else if(t2==='html'||t2==='htm')tools.push({kind:'html',raw:b2});
+}
+}
+return tools;
+}
+
+function stripToolBlocksForDisplay(text){
+return String(text||'').replace(/```tool:done\s*\n([\s\S]*?)```/gi,'$1').replace(/```tool:[a-zA-Z0-9_-]+\s*\n[\s\S]*?```/g,'').trim();
+}
+
+function buildAutonomousAgentPrompt(filesForTurn){
+var fileHint=filesForTurn&&filesForTurn.length
+?('\nTEP DA GAN SAN TRONG THU MUC /workspace:\n'+filesForTurn.map(function(f){return '- '+f.name+(f.isZip?' (da giai nen san trong /workspace)':'');}).join('\n'))
+:'';
+return buildPrompt('')+'\n\n'+
+'[CHE DO NHIEM VU TU DONG HOAN TOAN — AUTO PYTHON / PIP / JSON / HTML / WEB SANDBOX]\n'+
+'Ban co he thong tu dong chay code THAT trong trinh duyet (Pyodide CPython 3.12 + micropip + JSON Validator + HTML Live Preview + Web Fetch).\n'+
+'Ban PHAI tu dong thuc hien tron ven nhiem vu bang cac khoi cong cu sau (KHONG chi in code suong ma hay CHAY THAT va kiem chung ket qua):\n\n'+
+'1. Cai thu vien Python (tu dong pip/micropip):\n```tool:pip\nnumpy, pandas, matplotlib\n```\n'+
+'2. Chay code Python 3 THAT (thu muc lam viec /workspace, luu file/bieu do matplotlib tu dong):\n```tool:python\n# filename: main.py\nprint("hello")\n```\n'+
+'3. Kiem tra, dinh dang & luu file JSON:\n```tool:json\n// filename: data.json\n{"ok": true}\n```\n'+
+'4. Tao, chay thu & tu kiem tra loi JS cho trang HTML/CSS/JS truc tiep:\n```tool:html\n<!-- filename: index.html -->\n<!DOCTYPE html>...\n```\n'+
+'5. Ghi bat ky tep nao vao /workspace:\n```tool:write_file\n// filename: notes.txt\n...\n```\n'+
+'6. Tu truy cap & kiem tra 1 URL web:\n```tool:web\nhttps://example.com\n```\n\n'+
+'QUY TAC TU DONG HOAN THANH:\n'+
+'- Luon goi cong cu `tool:python`, `tool:pip`, `tool:json`, `tool:html`, `tool:web` de CHAY THAT truoc khi ket luan.\n'+
+'- Neu cong cu tra ve loi (Python traceback, thieu goi, loi JSON, loi JS trong HTML), ban PHAI tu sua loi va chay lai ngay o luot tiep theo cho den khi 100% THANH CONG.\n'+
+'- Chi khi moi cong cu da chay xong va kiem tra OK, hay viet bao cao tong ket ro rang bang tieng Viet (khong kem khoi tool:* nua) de ket thuc nhiem vu.'+fileHint;
+}
+
+function renderWorkspaceFilesBar(wsId,workspace){
+var keys=Object.keys(workspace||{});
+if(!keys.length)return null;
+missionWorkspaces[wsId]=workspace;
+var bar=document.createElement('div');
+bar.className='ws-files-bar';
+var head=document.createElement('div');
+head.className='ws-files-head';
+head.innerHTML='<span>📁 Tep nhiem vu da tao ('+keys.length+' tep)</span>';
+var zipBtn=document.createElement('button');
+zipBtn.type='button';
+zipBtn.className='ws-zip-btn';
+zipBtn.textContent='📦 Tai tat ca (.zip)';
+zipBtn.onclick=function(){downloadWorkspaceZip(wsId);};
+head.appendChild(zipBtn);
+bar.appendChild(head);
+
+var list=document.createElement('div');
+list.className='ws-files-list';
+keys.forEach(function(k){
+var f=workspace[k];
+var b=document.createElement('button');
+b.type='button';
+b.className='ws-file-btn';
+b.innerHTML='<span>'+fileIcon(f.name)+' '+escapeHtml(f.name)+'</span><span style="opacity:.7">('+formatBytes(f.size||0)+')</span>';
+b.onclick=function(){downloadSingleWorkspaceFile(f);};
+list.appendChild(b);
+});
+bar.appendChild(list);
+return bar;
+}
+
+function runAutonomousMission(message,filesForTurn,attached,aiShell,runId,signal){
+var wsId='ws_'+(++missionWsSeq);
+var workspace={};
+var logs=[];
+var htmlCards=[];
+var chartsMap={};
+var webReports=[];
+var allSources=[];
+var finalSummary='';
+var MAX_AGENT_TURNS=6;
+
+var box=document.createElement('div');
+box.className='mission-box';
+box.innerHTML='<div class="mission-head"><span class="mission-title">✨ Nhiệm vụ tự động (Python • JSON • HTML • Web)</span><span class="mission-pill" id="mpill-'+wsId+'">🔄 Đang khởi động...</span></div><div class="mission-steps" id="msteps-'+wsId+'"></div>';
+var previewHost=document.createElement('div');
+var chartsHost=document.createElement('div');
+chartsHost.className='py-charts';
+var filesHost=document.createElement('div');
+var finalHost=document.createElement('div');
+
+aiShell.contentEl.innerHTML='';
+aiShell.contentEl.appendChild(box);
+aiShell.contentEl.appendChild(previewHost);
+aiShell.contentEl.appendChild(chartsHost);
+aiShell.contentEl.appendChild(filesHost);
+aiShell.contentEl.appendChild(finalHost);
+scrollToBottom();
+
+var pillEl=document.getElementById('mpill-'+wsId);
+var stepsEl=document.getElementById('msteps-'+wsId);
+
+function setMissionPill(txt,cls){
+if(!pillEl)return;
+pillEl.textContent=txt;
+pillEl.className='mission-pill'+(cls?(' '+cls):'');
+}
+function addStepLog(title,status,body,isErr){
+var item={title:title,status:status,body:body||'',isErr:!!isErr,t0:Date.now(),dur:''};
+logs.push(item);
+renderLogs();
+return item;
+}
+function renderLogs(){
+if(!stepsEl)return;
+stepsEl.innerHTML=logs.map(function(l,i){
+var icon=l.status==='done'?'✅':(l.status==='error'?'❌':(l.status==='stopped'?'⏹':'🔄'));
+var openAttr=(l.status==='running'||l.status==='error'||i===logs.length-1)?' open':'';
+return '<details class="mstep '+l.status+'"'+openAttr+'>'
++'<summary><span>'+icon+' '+escapeHtml(l.title)+'</span><span style="font-size:.82em;color:#64748b">'+escapeHtml(l.dur)+'</span></summary>'
++(l.body?('<div class="mstep-body'+(l.isErr?' err':'')+'">'+escapeHtml(l.body)+'</div>'):'')
++'</details>';
+}).join('');
+scrollToBottom();
+}
+function refreshVisualOutputs(){
+chartsHost.innerHTML='';
+Object.keys(chartsMap).forEach(function(k){
+var im=chartsMap[k];
+var cc=document.createElement('div');cc.className='py-chart-card';
+cc.innerHTML='<img src="'+im.dataUrl+'" alt="'+escapeHtml(im.name)+'"><div class="py-chart-cap"><span>🖼️ '+escapeHtml(im.name)+'</span></div>';
+var dl=document.createElement('button');
+dl.type='button';dl.className='msg-act-btn';dl.textContent='💾 Tai anh';
+dl.onclick=function(){downloadSingleWorkspaceFile(im);};
+cc.querySelector('.py-chart-cap').appendChild(dl);
+chartsHost.appendChild(cc);
+});
+filesHost.innerHTML='';
+var fbar=renderWorkspaceFilesBar(wsId,workspace);
+if(fbar)filesHost.appendChild(fbar);
+}
+
+var agentSP=buildAutonomousAgentPrompt(filesForTurn);
+var convoTurns=[];
+var turn=0;
+
+inspectUrlsInMessage(message,signal).then(function(reports){
+if(runId!==activeRunId||(signal&&signal.aborted))throw makeAbortError();
+webReports=reports||[];
+var webContext=formatWebInspectionContext(webReports);
+if(webReports.length){
+addStepLog('🌐 Đã tự kiểm tra '+webReports.length+' trang web','done',webReports.map(function(r){return r.url+' → HTTP '+(r.status||'ERR')+' ('+(r.elapsedMs||0)+'ms)';}).join('\n'),false);
+}
+var initPrompt=[message,webContext].filter(Boolean).join('\n\n');
+convoTurns.push({role:'user',content:initPrompt});
+
+function nextAgentTurn(){
+if(runId!==activeRunId||(signal&&signal.aborted))return Promise.reject(makeAbortError());
+turn++;
+if(turn>MAX_AGENT_TURNS){
+return Promise.resolve();
+}
+setMissionPill('🔄 Tự động xử lý (vòng '+turn+'/'+MAX_AGENT_TURNS+')','');
+var planLog=addStepLog('🧠 AI đang phân tích & lập thao tác (vòng '+turn+')','running','Đang suy luận...',false);
+
+var lastStream='';
+var p=callChainOnce(
+function(provider){
+var fileCtx=buildFilesContextForProvider(filesForTurn,provider);
+var turnsCopy=convoTurns.map(function(t,idx){
+if(idx===0&&fileCtx)return {role:t.role,content:t.content+'\n\n'+fileCtx};
+return t;
+});
+return turnsCopy;
+},
+agentSP,
+function(chunk){
+lastStream=chunk.text||'';
+var previewTxt=stripToolBlocksForDisplay(lastStream);
+if(previewTxt){
+finalHost.innerHTML=renderMarkdown(previewTxt);
+}
+planLog.body=(chunk.thought?('[Suy luận] '+chunk.thought.slice(-400)+'\n'):'')+lastStream.slice(-600);
+renderLogs();
+},
+signal,
+{skipHistory:true,silentStatus:false,allowSearch:WEB_CHECK&&!webContext&&(turn===1)}
+);
+
+return p.then(function(res){
+if(runId!==activeRunId||(signal&&signal.aborted))throw makeAbortError();
+var aiText=res.text||'';
+if(Array.isArray(res.sources))allSources=allSources.concat(res.sources);
+planLog.status='done';
+planLog.dur=((Date.now()-planLog.t0)/1000).toFixed(1)+'s';
+planLog.body='Hoàn tất lập thao tác ('+aiText.length+' ký tự).';
+renderLogs();
+
+convoTurns.push({role:'assistant',content:aiText});
+var tools=parseToolBlocks(aiText,turn===1);
+var visibleText=stripToolBlocksForDisplay(aiText);
+if(visibleText){
+finalSummary=visibleText;
+finalHost.innerHTML=renderMarkdown(finalSummary);
+enhanceCodeBlocks(finalHost);
+}
+
+if(!tools.length){
+return Promise.resolve();
+}
+
+/* Thuc thi tuan tu tat ca tool blocks trong luot nay */
+var observations=[];
+var hadError=false;
+var hasDoneBlock=false;
+var ti=0;
+
+function runNextTool(){
+if(runId!==activeRunId||(signal&&signal.aborted))return Promise.reject(makeAbortError());
+if(ti>=tools.length)return Promise.resolve();
+var t=tools[ti++];
+
+if(t.kind==='done'){
+hasDoneBlock=true;
+if(t.raw&&t.raw.trim()){
+finalSummary=t.raw.trim();
+finalHost.innerHTML=renderMarkdown(finalSummary);
+enhanceCodeBlocks(finalHost);
+}
+return runNextTool();
+}
+
+if(t.kind==='pip'){
+var pkgs=String(t.raw||'').split(/[\s,;]+/).filter(Boolean);
+var stepLog=addStepLog('📦 Tự cài gói Python: '+pkgs.join(', '),'running','Đang tải & cài đặt...',false);
+setMissionPill('📦 Đang cài '+pkgs.join(', '),'');
+return installPythonPackages(pkgs,function(st){stepLog.body=st;renderLogs();}).then(function(r){
+stepLog.status=r.ok?'done':'error';
+stepLog.isErr=!r.ok;
+stepLog.dur=((Date.now()-stepLog.t0)/1000).toFixed(1)+'s';
+stepLog.body=r.logs||'OK';
+renderLogs();
+if(!r.ok)hadError=true;
+observations.push('[tool:pip] '+(r.ok?'OK':'ERROR')+'\n'+r.logs);
+return runNextTool();
+});
+}
+
+if(t.kind==='python'){
+var pyInfo=extractFilenameHint(t.raw,'script_'+turn+'_'+ti+'.py');
+var pyLog=addStepLog('🐍 Chạy Python: '+pyInfo.filename,'running','Đang chuẩn bị Python 3.12...',false);
+setMissionPill('🐍 Đang chạy '+pyInfo.filename,'');
+return runPythonSandbox(pyInfo.content,{
+filename:pyInfo.filename,
+files:filesForTurn,
+workspace:workspace,
+onStatus:function(st){pyLog.body=st;renderLogs();}
+}).then(function(r){
+pyLog.status=r.ok?'done':'error';
+pyLog.isErr=!r.ok;
+pyLog.dur=((Date.now()-pyLog.t0)/1000).toFixed(1)+'s';
+var outTxt='';
+if(r.stdout)outTxt+='[STDOUT]\n'+r.stdout+'\n';
+if(r.stderr)outTxt+='[STDERR]\n'+r.stderr+'\n';
+if(r.error)outTxt+='[ERROR]\n'+r.error+'\n';
+if(r.autoInstallNote)outTxt+='[AUTO-PIP] '+r.autoInstallNote+'\n';
+var created=(r.files||[]).map(function(f){
+if(f.isImage&&f.dataUrl)chartsMap[f.name]=f;
+return f.name+' ('+formatBytes(f.size||0)+')';
+});
+if(created.length)outTxt+='[FILES] '+created.join(', ');
+pyLog.body=outTxt.trim()||(r.ok?'Chạy thành công (không có stdout).':'Lỗi chạy Python.');
+renderLogs();
+refreshVisualOutputs();
+if(!r.ok)hadError=true;
+observations.push('[tool:python '+pyInfo.filename+'] '+(r.ok?'OK':'FAILED')+'\n'+pyLog.body.slice(0,8000));
+return runNextTool();
+}).catch(function(e){
+pyLog.status='error';pyLog.isErr=true;
+pyLog.dur=((Date.now()-pyLog.t0)/1000).toFixed(1)+'s';
+pyLog.body='Lỗi môi trường Python: '+(e&&e.message||'unknown');
+renderLogs();
+hadError=true;
+observations.push('[tool:python '+pyInfo.filename+'] FAILED\n'+pyLog.body);
+return runNextTool();
+});
+}
+
+if(t.kind==='json'){
+var jInfo=extractFilenameHint(t.raw,'data_'+turn+'_'+ti+'.json');
+var jLog=addStepLog('📄 Kiểm tra & lưu JSON: '+jInfo.filename,'running','Đang phân tích JSON...',false);
+var jr=runJsonSandbox(jInfo.content,jInfo.filename,workspace);
+jLog.status=jr.ok?'done':'error';
+jLog.isErr=!jr.ok;
+jLog.dur='0.0s';
+jLog.body=jr.ok?(jr.summary+'\n'+jr.formatted.slice(0,2500)):jr.error;
+renderLogs();
+refreshVisualOutputs();
+if(!jr.ok)hadError=true;
+observations.push('[tool:json '+jInfo.filename+'] '+(jr.ok?'OK: '+jr.summary:'INVALID: '+jr.error));
+return runNextTool();
+}
+
+if(t.kind==='html'){
+var hInfo=extractFilenameHint(t.raw,'app_'+turn+'_'+ti+'.html');
+var hLog=addStepLog('🌐 Chạy thử & kiểm tra HTML: '+hInfo.filename,'running','Đang render & test lỗi JS...',false);
+setMissionPill('🌐 Đang chạy thử '+hInfo.filename,'');
+previewHost.innerHTML='';
+return runHtmlSandbox(hInfo.content,hInfo.filename,workspace,previewHost).then(function(hr){
+hLog.status=hr.ok?'done':'error';
+hLog.isErr=!hr.ok;
+hLog.dur=((Date.now()-hLog.t0)/1000).toFixed(1)+'s';
+hLog.body=hr.ok?('Đã render trực tiếp thành công '+hr.filename+' (0 lỗi runtime JS).'):('Phát hiện lỗi JS khi chạy HTML:\n'+hr.runtimeErrors.join('\n'));
+renderLogs();
+refreshVisualOutputs();
+if(!hr.ok)hadError=true;
+observations.push('[tool:html '+hInfo.filename+'] '+(hr.ok?'RENDERED OK (0 JS errors)':'RUNTIME JS ERRORS:\n'+hr.runtimeErrors.join('\n')));
+return runNextTool();
+});
+}
+
+if(t.kind==='write_file'){
+var wInfo=extractFilenameHint(t.raw,'file_'+turn+'_'+ti+'.txt');
+workspace[wInfo.filename]={name:wInfo.filename,content:wInfo.content,size:wInfo.content.length};
+addStepLog('📝 Đã ghi tệp: '+wInfo.filename,'done',formatBytes(wInfo.content.length),false);
+refreshVisualOutputs();
+observations.push('[tool:write_file '+wInfo.filename+'] SAVED ('+wInfo.content.length+' chars)');
+return runNextTool();
+}
+
+if(t.kind==='web'){
+var u=String(t.raw||'').trim().split(/\s+/)[0];
+var wLog=addStepLog('🌐 Kiểm tra web: '+u,'running','Đang tải trang...',false);
+setMissionPill('🌐 Đang kiểm tra web...','');
+return inspectUrlsInMessage(u,signal).then(function(reps){
+var r=reps&&reps[0]||{ok:false,url:u,error:'Không truy cập được'};
+webReports.push(r);
+wLog.status=r.ok?'done':'error';
+wLog.isErr=!r.ok;
+wLog.dur=((Date.now()-wLog.t0)/1000).toFixed(1)+'s';
+wLog.body=r.ok?('HTTP '+r.status+' • '+(r.elapsedMs||0)+'ms • '+(r.title||'')):('Lỗi: '+(r.error||'HTTP '+r.status));
+renderLogs();
+if(!r.ok)hadError=true;
+observations.push('[tool:web '+u+']\n'+formatWebInspectionContext([r]).slice(0,10000));
+return runNextTool();
+});
+}
+
+return runNextTool();
+}
+
+return runNextTool().then(function(){
+if(hasDoneBlock&&!hadError)return Promise.resolve();
+if(turn>=MAX_AGENT_TURNS)return Promise.resolve();
+var obsPrompt='[KẾT QUẢ THỰC THI TỰ ĐỘNG — VÒNG '+turn+']\n'+observations.join('\n\n')+'\n\n'+
+(hadError
+?'⚠️ Có lỗi xảy ra ở trên. Hãy tự phân tích nguyên nhân, sửa code/JSON/HTML hoặc cài thêm gói còn thiếu và chạy lại ngay bằng khối `tool:*` cho đến khi thành công 100%!'
+:'✅ Các công cụ đã chạy thành công. Nếu còn bước tiếp theo (ví dụ dùng kết quả Python tạo JSON/HTML hoặc kiểm tra thêm) hãy tiếp tục gọi `tool:*`. Nếu nhiệm vụ đã hoàn tất 100%, hãy viết phần tổng kết ngắn gọn, rõ ràng kết quả cho người dùng (không kèm khối `tool:*`).');
+convoTurns.push({role:'user',content:obsPrompt});
+return nextAgentTurn();
+});
+});
+}
+return nextAgentTurn();
+}).then(function(){
+if(runId!==activeRunId)return;
+setMissionPill('✅ Hoàn thành nhiệm vụ','done');
+refreshVisualOutputs();
+if(!finalSummary){
+finalSummary='✅ **Đã tự động hoàn thành nhiệm vụ!** Bạn có thể xem kết quả thực thi, bản xem trước trực tiếp và tải các tệp đã tạo ở trên.';
+}
+finalHost.innerHTML=renderMarkdown(finalSummary)+buildSourcesHtml(allSources);
+enhanceCodeBlocks(finalHost);
+
+var fullRaw=finalSummary+'\n\n'+logs.map(function(l){return '### '+l.title+'\n'+(l.body||'');}).join('\n\n');
+messageStore[aiShell.id]={
+role:'ai',
+raw:fullRaw,
+userPrompt:message,
+files:filesForTurn,
+webReports:webReports,
+sources:allSources
+};
+var oldBar=aiShell.col.querySelector('.msg-actions');if(oldBar)oldBar.remove();
+aiShell.col.appendChild(createMessageActions(aiShell.id,'ai'));
+
+/* Luu vao danh sach Nhiem vu + Lich su Chat */
+tasksList.unshift({
+id:'task_'+Date.now(),
+title:message.split('\n')[0].slice(0,68)||'Nhiệm vụ tự động',
+goal:message,
+depth:'auto',
+scheduleType:'once_now',
+scheduleTime:'08:00',
+scheduleEnabled:false,
+nextRunAt:0,
+status:'done',
+createdAt:Date.now(),
+lastRunAt:Date.now(),
+fileNames:(attached||[]).map(function(f){return f.name;}),
+webReports:webReports,
+sources:allSources,
+steps:logs.map(function(l){return {title:l.title,detail:'',status:l.status,elapsedMs:0,output:l.body};}),
+finalOutput:fullRaw,
+error:''
+});
+saveTasks();
+updateTasksBadge();
+
+userData.chatHistory.push({role:'user',content:message});
+userData.chatHistory.push({role:'ai',content:finalSummary.slice(0,16000)});
+if(userData.chatHistory.length>100)userData.chatHistory=userData.chatHistory.slice(-100);
+userData.totalUsed+=1;
+saveData();updateQuota();
+setGeneratingUI(false);
+activeAbortCtrl=null;
+refreshStatus();
+scrollToBottom();
+}).catch(function(err){
+if(runId!==activeRunId)return;
+var stopped=!!(userStopped||(err&&err.isUserAbort));
+setMissionPill(stopped?'⏹ Đã dừng nhiệm vụ':'⚠️ Nhiệm vụ gặp lỗi',stopped?'stopped':'err');
+logs.forEach(function(l){if(l.status==='running')l.status=stopped?'stopped':'error';});
+renderLogs();
+refreshVisualOutputs();
+if(!stopped){
+finalHost.innerHTML=renderMarkdown('⚠️ **Lỗi nhiệm vụ:** '+(err&&err.message||'Không xác định'));
+}else if(finalSummary){
+finalHost.innerHTML=renderMarkdown(finalSummary)+'<div class="stopped-note">⏹ Đã dừng nhiệm vụ — vẫn giữ toàn bộ kết quả &amp; tệp đã chạy xong ở trên.</div>';
+}
+messageStore[aiShell.id]={role:'ai',raw:finalSummary||'',userPrompt:message,files:filesForTurn,webReports:webReports};
+var oldBar=aiShell.col.querySelector('.msg-actions');if(oldBar)oldBar.remove();
+aiShell.col.appendChild(createMessageActions(aiShell.id,'ai'));
+setGeneratingUI(false);
+activeAbortCtrl=null;
+refreshStatus();
+scrollToBottom();
+});
+}
+
 /* ===== HE THONG NHIEM VU GIONG GEMINI (TASKS / AGENT MISSIONS & SCHEDULE) ===== */
 var activeMainTab='chat';
+var tasksManagerOpen=false;
 var tasksList=[];
 var taskFilter='all';
 var taskPendingFiles=[];
@@ -2222,18 +3286,42 @@ try{localStorage.setItem('thzefoy_tasks_v1',JSON.stringify(tasksList.slice(0,8))
 
 function switchMainTab(tab){
 activeMainTab=(tab==='tasks')?'tasks':'chat';
+tasksManagerOpen=false;
 var tc=document.getElementById('tab-chat');
 var tt=document.getElementById('tab-tasks');
 var ca=document.getElementById('chat-area');
 var ci=document.getElementById('chat-input-area');
 var ta=document.getElementById('tasks-area');
+var inp=document.getElementById('user-input');
 if(tc){tc.classList.toggle('active',activeMainTab==='chat');tc.setAttribute('aria-selected',activeMainTab==='chat'?'true':'false');}
 if(tt){tt.classList.toggle('active',activeMainTab==='tasks');tt.setAttribute('aria-selected',activeMainTab==='tasks'?'true':'false');}
-if(ca)ca.style.display=(activeMainTab==='chat')?'':'none';
-if(ci)ci.style.display=(activeMainTab==='chat')?'':'none';
-if(ta)ta.classList.toggle('active',activeMainTab==='tasks');
-if(activeMainTab==='tasks'){renderTaskList();}
-else{scrollToBottom();}
+if(ca)ca.style.display='';
+if(ci){ci.style.display='';ci.classList.toggle('mission-mode',activeMainTab==='tasks');}
+if(ta)ta.classList.remove('active');
+if(inp){
+inp.placeholder=(activeMainTab==='tasks')
+?'Giao nhiệm vụ tự động (AI tự cài Python, chạy code/JSON/HTML, tự sửa lỗi đến khi xong)...'
+:'Nhap cau hoi, dan link web, hoac gui file .zip/.java/.txt... (Enter gui)';
+}
+if(activeMainTab==='tasks'){
+showToast('✨ Chế độ Nhiệm vụ tự động: AI tự cài Python, chạy code/JSON/HTML & tự sửa lỗi!');
+}
+scrollToBottom();
+}
+
+function openTasksManager(){
+tasksManagerOpen=true;
+var ca=document.getElementById('chat-area');
+var ci=document.getElementById('chat-input-area');
+var ta=document.getElementById('tasks-area');
+if(ca)ca.style.display='none';
+if(ci)ci.style.display='none';
+if(ta)ta.classList.add('active');
+renderTaskList();
+}
+
+function closeTasksManager(){
+switchMainTab(activeMainTab);
 }
 
 function updateTasksBadge(){
@@ -2931,7 +4019,7 @@ if(dragDepth>0){
 e.preventDefault();dragDepth=0;
 if(dropOverlay)dropOverlay.classList.remove('active');
 if(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files.length){
-if(activeMainTab==='tasks')handleTaskFiles(e.dataTransfer.files);
+if(tasksManagerOpen)handleTaskFiles(e.dataTransfer.files);
 else handleSelectedFiles(e.dataTransfer.files);
 }
 }
@@ -2940,7 +4028,7 @@ else handleSelectedFiles(e.dataTransfer.files);
 /* Phim tat Escape de Dung nhanh */
 document.addEventListener('keydown',function(e){
 if(e.key==='Escape'){
-if(activeMainTab==='tasks'&&taskRunningId){stopRunningTask();}
+if(tasksManagerOpen&&taskRunningId){stopRunningTask();}
 else if(isGenerating){stopGeneration();}
 }
 });
