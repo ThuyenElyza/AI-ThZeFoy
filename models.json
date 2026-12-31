@@ -1,6 +1,6 @@
 {
   "project": "SIEU AI",
-  "version": "2.1-secure",
+  "version": "2.2-pro",
   "updated": "2026-12-31",
   "proxy_url": "",
   "default_engine": "auto",
@@ -75,9 +75,12 @@
   },
   "features": {
     "streaming": true,
-    "thinking_suppressed": true,
+    "thinking_collapsible": true,
+    "auto_continue": true,
+    "web_check": true,
+    "file_upload": true,
     "history_turns": 40,
-    "max_tokens": 8192,
+    "max_tokens": 65536,
     "quota": "unlimited",
     "link_unlock": false
   },
