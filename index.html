@@ -169,6 +169,98 @@ textarea{flex:1;border:none;background:transparent;font-size:.95em;resize:none;f
 .content{font-size:.9em}
 .pill-btn{font-size:.7em;padding:4px 8px}
 }
+/* ===== GEMINI-STYLE MODE TABS (Chat | Nhiệm vụ) ===== */
+.mode-tabs-bar{display:flex;justify-content:center;align-items:center;padding:8px 14px;background:linear-gradient(180deg,#e8f2ff 0%,#f3f8ff 100%);border-bottom:1px solid #dbeafe;flex-shrink:0;z-index:95}
+.mode-tabs{display:inline-flex;align-items:center;gap:6px;padding:3px;border-radius:999px}
+.mode-tab{border:none;background:transparent;color:#111827;font-size:.94em;font-weight:600;padding:8px 22px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .18s ease;letter-spacing:-.1px}
+.mode-tab:hover{background:rgba(255,255,255,.55)}
+.mode-tab.active{background:#fff;color:#0f172a;box-shadow:0 2px 8px rgba(15,23,42,.08)}
+.tab-badge{display:none;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#10a37f;color:#fff;font-size:.72em;font-weight:700;align-items:center;justify-content:center}
+.tab-badge.show{display:inline-flex}
+.tab-badge.running{background:#2563eb;animation:pulseBadge 1.4s infinite}
+@keyframes pulseBadge{0%,100%{opacity:1}50%{opacity:.55}}
+/* ===== NHIEM VU WORKSPACE ===== */
+.tasks-area{display:none;flex:1;overflow-y:auto;padding:18px 16px 40px 16px;background:linear-gradient(180deg,#f6faff 0%,#ffffff 160px);-webkit-overflow-scrolling:touch}
+.tasks-area.active{display:block}
+.tasks-wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.task-hero{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,#eef5ff 0%,#ecfdf5 100%);border:1px solid #dbeafe}
+.task-hero h2{font-size:1.12em;color:#0f172a;font-weight:700}
+.task-hero p{font-size:.83em;color:#475569;margin-top:3px;line-height:1.45}
+.task-hero-stats{display:flex;gap:8px;flex-wrap:wrap}
+.task-mini-stat{background:#fff;border:1px solid #e2e8f0;padding:5px 11px;border-radius:12px;font-size:.78em;font-weight:700;color:#1e293b}
+.task-composer{background:#fff;border:1.5px solid #e2e8f0;border-radius:16px;padding:14px 16px;box-shadow:0 4px 16px rgba(15,23,42,.04);display:flex;flex-direction:column;gap:10px}
+.task-composer-title{font-size:.88em;font-weight:700;color:#0f172a;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.task-templates{display:flex;flex-wrap:wrap;gap:6px}
+.tpl-chip{border:1px solid #dbeafe;background:#f8fbff;color:#1e40af;font-size:.76em;font-weight:600;padding:5px 10px;border-radius:14px;cursor:pointer;transition:all .15s}
+.tpl-chip:hover{background:#dbeafe;border-color:#93c5fd}
+.task-input-name{width:100%;padding:9px 12px;border:1.5px solid #e5e7eb;border-radius:10px;font-size:.9em;color:#111827;outline:none;font-weight:600}
+.task-input-name:focus,.task-input-goal:focus,.task-select:focus,.task-time:focus{border-color:#10a37f;box-shadow:0 0 0 3px rgba(16,163,127,.1)}
+.task-input-goal{width:100%;min-height:84px;max-height:220px;padding:10px 12px;border:1.5px solid #e5e7eb;border-radius:12px;font-size:.92em;color:#111827;outline:none;resize:vertical;line-height:1.5;font-family:inherit}
+.task-options-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.task-opt{display:flex;align-items:center;gap:6px;background:#f8fafc;border:1px solid #e2e8f0;padding:5px 10px;border-radius:10px;font-size:.8em;color:#334155;font-weight:600}
+.task-select,.task-time{border:1px solid #cbd5e1;background:#fff;color:#0f172a;border-radius:7px;padding:4px 8px;font-size:.95em;font-weight:600;outline:none}
+.task-composer-actions{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.task-left-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.task-btn{border:none;border-radius:10px;padding:9px 16px;font-size:.88em;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .15s}
+.task-btn-primary{background:linear-gradient(135deg,#10a37f,#0d8c6f);color:#fff;box-shadow:0 2px 8px rgba(16,163,127,.28)}
+.task-btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(16,163,127,.36)}
+.task-btn-primary:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.task-btn-stop{background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;display:none}
+.task-btn-stop.show{display:inline-flex}
+.task-btn-ghost{background:#f1f5f9;color:#334155;border:1px solid #e2e8f0}
+.task-btn-ghost:hover{background:#e2e8f0}
+.task-filter-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.task-filters{display:flex;gap:6px;flex-wrap:wrap}
+.task-filter-pill{border:1px solid #e2e8f0;background:#fff;color:#475569;padding:5px 12px;border-radius:999px;font-size:.78em;font-weight:600;cursor:pointer}
+.task-filter-pill.active{background:#0f172a;color:#fff;border-color:#0f172a}
+.task-schedule-note{font-size:.75em;color:#64748b}
+.task-list{display:flex;flex-direction:column;gap:12px}
+.task-empty{text-align:center;padding:32px 16px;background:#fff;border:1.5px dashed #cbd5e1;border-radius:16px;color:#64748b;font-size:.9em;line-height:1.6}
+.task-card{background:#fff;border:1.5px solid #e2e8f0;border-radius:16px;padding:14px 16px;box-shadow:0 2px 10px rgba(15,23,42,.03);transition:border-color .15s}
+.task-card.running{border-color:#3b82f6;box-shadow:0 4px 18px rgba(59,130,246,.12)}
+.task-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.task-card-title{font-size:.98em;font-weight:700;color:#0f172a;line-height:1.35}
+.task-card-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px;align-items:center}
+.task-status-badge{font-size:.74em;font-weight:700;padding:3px 9px;border-radius:999px;display:inline-flex;align-items:center;gap:4px}
+.task-status-badge.running{background:#dbeafe;color:#1d4ed8}
+.task-status-badge.done{background:#dcfce7;color:#15803d}
+.task-status-badge.scheduled{background:#ede9fe;color:#6d28d9}
+.task-status-badge.stopped{background:#fef3c7;color:#b45309}
+.task-status-badge.error{background:#fee2e2;color:#b91c1c}
+.task-status-badge.idle{background:#f1f5f9;color:#475569}
+.task-meta-txt{font-size:.76em;color:#64748b}
+.task-card-goal{margin-top:8px;font-size:.86em;color:#334155;background:#f8fafc;padding:8px 11px;border-radius:10px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+.task-progress-wrap{margin-top:10px}
+.task-progress-top{display:flex;justify-content:space-between;font-size:.76em;font-weight:700;color:#334155;margin-bottom:4px}
+.task-progress-bar{height:7px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+.task-progress-fill{height:100%;background:linear-gradient(90deg,#10a37f,#2563eb);border-radius:999px;transition:width .25s ease}
+.task-steps{margin-top:10px;display:flex;flex-direction:column;gap:7px}
+.task-step{border:1px solid #e2e8f0;border-radius:11px;background:#fcfdff;overflow:hidden}
+.task-step.running{border-color:#93c5fd;background:#f0f7ff}
+.task-step.done{border-color:#bbf7d0;background:#f7fef9}
+.task-step.error{border-color:#fecaca;background:#fff5f5}
+.task-step summary{padding:8px 12px;cursor:pointer;font-size:.84em;font-weight:600;color:#0f172a;display:flex;justify-content:space-between;align-items:center;gap:8px;list-style:none}
+.task-step summary::-webkit-details-marker{display:none}
+.task-step-left{display:flex;align-items:center;gap:7px;min-width:0}
+.task-step-title{overflow:hidden;text-overflow:ellipsis}
+.task-step-time{font-size:.82em;color:#64748b;flex-shrink:0}
+.task-step-body{padding:10px 12px;border-top:1px solid #e5e7eb;background:#fff;font-size:.88em}
+.task-final-box{margin-top:12px;border:1.5px solid #a7f3d0;border-radius:12px;background:#f0fdf4;padding:12px 14px}
+.task-final-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:.86em;font-weight:700;color:#065f46;flex-wrap:wrap}
+.task-final-body{background:#fff;border-radius:10px;padding:12px;border:1px solid #dcfce7}
+.task-card-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;align-items:center;justify-content:space-between}
+.task-card-btns{display:flex;flex-wrap:wrap;gap:6px}
+.task-switch-label{display:inline-flex;align-items:center;gap:6px;font-size:.78em;font-weight:600;color:#475569;cursor:pointer}
+.task-switch{position:relative;width:36px;height:20px;appearance:none;-webkit-appearance:none;background:#cbd5e1;border-radius:999px;cursor:pointer;transition:background .18s;outline:none}
+.task-switch:checked{background:#10a37f}
+.task-switch::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .18s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.task-switch:checked::after{transform:translateX(16px)}
+@media (max-width:768px){
+.mode-tabs-bar{padding:6px 10px}
+.mode-tab{padding:7px 18px;font-size:.88em}
+.tasks-area{padding:12px 10px 36px 10px}
+.task-composer,.task-card{padding:12px}
+}
 </style>
 </head>
 <body>
@@ -206,6 +298,13 @@ textarea{flex:1;border:none;background:transparent;font-size:.95em;resize:none;f
 </div>
 </header>
 
+<nav class="mode-tabs-bar" aria-label="Che do lam viec">
+<div class="mode-tabs" role="tablist">
+<button type="button" id="tab-chat" class="mode-tab active" role="tab" aria-selected="true" onclick="switchMainTab('chat')">Chat</button>
+<button type="button" id="tab-tasks" class="mode-tab" role="tab" aria-selected="false" onclick="switchMainTab('tasks')">Nhiệm vụ<span id="tasks-tab-badge" class="tab-badge"></span></button>
+</div>
+</nav>
+
 <div class="chat-area" id="chat-area">
 <div id="setup-banner" class="setup-banner">
 <span>🔑 <strong>Chua cau hinh API Key hoac Proxy.</strong> Nhap Gemini/Groq API Key (luu rieng trong trinh duyet) hoac URL Cloudflare Worker de bat dau chat.</span>
@@ -229,7 +328,83 @@ textarea{flex:1;border:none;background:transparent;font-size:.95em;resize:none;f
 </div>
 </div>
 
-<div class="input-area">
+<!-- Workspace Nhiệm vụ (giống Gemini Tasks) -->
+<section class="tasks-area" id="tasks-area" aria-label="Nhiem vu tu dong">
+<div class="tasks-wrap">
+<div class="task-hero">
+<div>
+<h2>✨ Nhiệm vụ tự động</h2>
+<p>Giao mục tiêu lớn hoặc lên lịch định kỳ — AI tự lập kế hoạch từng bước, kiểm tra web, đọc file <code>.zip/.java/.txt</code> và tổng hợp báo cáo hoàn chỉnh.</p>
+</div>
+<div class="task-hero-stats">
+<span class="task-mini-stat" id="task-stat-total">📋 0 nhiệm vụ</span>
+<span class="task-mini-stat" id="task-stat-sched">⏰ 0 hẹn giờ</span>
+</div>
+</div>
+
+<div class="task-composer">
+<div class="task-composer-title">
+<span>➕ Tạo nhiệm vụ mới</span>
+<span style="font-size:.82em;font-weight:500;color:#64748b">Gợi ý nhanh:</span>
+</div>
+<div class="task-templates">
+<button type="button" class="tpl-chip" onclick="applyTaskTemplate('web_audit')">🌐 Kiểm tra &amp; audit web</button>
+<button type="button" class="tpl-chip" onclick="applyTaskTemplate('code_fix')">📦 Phân tích &amp; sửa lỗi dự án (.zip/.java)</button>
+<button type="button" class="tpl-chip" onclick="applyTaskTemplate('build_app')">💻 Lập kế hoạch &amp; code app hoàn chỉnh</button>
+<button type="button" class="tpl-chip" onclick="applyTaskTemplate('research')">📊 Nghiên cứu &amp; viết báo cáo chi tiết</button>
+</div>
+<input id="task-title-input" class="task-input-name" type="text" placeholder="Tên nhiệm vụ (để trống AI tự đặt theo mục tiêu)...">
+<textarea id="task-goal-input" class="task-input-goal" placeholder="Mô tả chi tiết nhiệm vụ bạn muốn AI tự thực hiện (có thể dán link https://... hoặc đính kèm file .zip, .java, .txt bên dưới)..."></textarea>
+<div id="task-attach-list" class="attach-list"></div>
+<div class="task-options-row">
+<label class="task-opt">📋 Số bước:
+<select id="task-depth-select" class="task-select">
+<option value="auto" selected>Tự động (3–5 bước)</option>
+<option value="deep">Chuyên sâu (5–6 bước)</option>
+<option value="single">Nhanh (1 bước)</option>
+</select>
+</label>
+<label class="task-opt">⏰ Lịch chạy:
+<select id="task-sched-select" class="task-select" onchange="onTaskScheduleTypeChange()">
+<option value="once_now" selected>Chạy ngay 1 lần</option>
+<option value="every_15m">Lặp mỗi 15 phút</option>
+<option value="every_1h">Lặp mỗi 1 giờ</option>
+<option value="daily">Hằng ngày vào giờ...</option>
+<option value="at_time">1 lần vào giờ...</option>
+</select>
+</label>
+<label id="task-time-wrap" class="task-opt" style="display:none">🕒 Giờ:
+<input id="task-time-input" class="task-time" type="time" value="08:00">
+</label>
+</div>
+<div class="task-composer-actions">
+<div class="task-left-actions">
+<input id="task-file-input" type="file" multiple style="display:none" accept=".zip,.java,.txt,.kt,.kts,.js,.ts,.jsx,.tsx,.py,.html,.htm,.css,.scss,.json,.xml,.md,.c,.cpp,.h,.hpp,.cs,.php,.rb,.go,.rs,.sh,.bat,.ps1,.sql,.yaml,.yml,.toml,.ini,.cfg,.conf,.properties,.gradle,.smali,.csv,.log,text/*,application/zip,application/x-zip-compressed">
+<button type="button" class="task-btn task-btn-ghost" onclick="document.getElementById('task-file-input').click()">📎 Đính kèm file</button>
+<button type="button" class="task-btn task-btn-ghost" onclick="clearTaskComposer()">🧹 Xóa khung</button>
+</div>
+<div style="display:flex;gap:8px;align-items:center">
+<button type="button" id="task-stop-btn" class="task-btn task-btn-stop" onclick="stopRunningTask()">⏹ Dừng nhiệm vụ</button>
+<button type="button" id="task-run-btn" class="task-btn task-btn-primary" onclick="createAndRunTask()">🚀 Bắt đầu nhiệm vụ</button>
+</div>
+</div>
+</div>
+
+<div class="task-filter-bar">
+<div class="task-filters">
+<button type="button" class="task-filter-pill active" data-filter="all" onclick="setTaskFilter('all')">Tất cả</button>
+<button type="button" class="task-filter-pill" data-filter="running" onclick="setTaskFilter('running')">🔄 Đang chạy</button>
+<button type="button" class="task-filter-pill" data-filter="scheduled" onclick="setTaskFilter('scheduled')">⏰ Hẹn giờ</button>
+<button type="button" class="task-filter-pill" data-filter="done" onclick="setTaskFilter('done')">✅ Hoàn thành</button>
+</div>
+<span class="task-schedule-note">⏰ Lịch hẹn giờ tự chạy khi tab đang mở (hoặc bấm ▶ Chạy ngay).</span>
+</div>
+
+<div id="task-list" class="task-list"></div>
+</div>
+</section>
+
+<div class="input-area" id="chat-input-area">
 <div class="input-stack">
 <div class="feature-bar">
 <button type="button" id="pill-web" class="pill-btn on" onclick="toggleWebCheck()" title="Tu dong truy cap URL &amp; tim kiem web">🌐 Kiem tra web: BAT</button>
@@ -1200,16 +1375,19 @@ return err;
 }
 
 /* ===== GOI API GROQ (STREAM SSE + PHAT HIEN FINISH_REASON) ===== */
-function buildGroqMessages(systemPrompt,extraTurns){
+function buildGroqMessages(systemPrompt,extraTurns,skipHistory){
 var messages=[{role:'system',content:systemPrompt}];
+if(!skipHistory){
 userData.chatHistory.slice(-40).forEach(function(msg){
 messages.push({role:msg.role==='user'?'user':'assistant',content:msg.content});
 });
+}
 extraTurns.forEach(function(t){messages.push(t);});
 return messages;
 }
 
-function callGroqStream(extraTurns,systemPrompt,model,onDelta,outerSignal){
+function callGroqStream(extraTurns,systemPrompt,model,onDelta,outerSignal,reqOpts){
+reqOpts=reqOpts||{};
 var proxy=activeProxyUrl();
 var url=proxy?(proxy+'/groq'):'https://api.groq.com/openai/v1/chat/completions';
 var headers={'Content-Type':'application/json'};
@@ -1235,7 +1413,7 @@ method:'POST',
 headers:headers,
 body:JSON.stringify({
 model:model,
-messages:buildGroqMessages(systemPrompt,extraTurns),
+messages:buildGroqMessages(systemPrompt,extraTurns,!!reqOpts.skipHistory),
 temperature:SMART_MODE==='fast'?0.55:0.75,
 max_tokens:8192,
 top_p:0.95,
@@ -1306,7 +1484,7 @@ buf=buf.slice(idx+1);
 }
 pump();
 }).catch(function(e){
-if(userStopped||(outerSignal&&outerSignal.aborted)){
+if(outerSignal&&outerSignal.aborted){
 finish(makeAbortError());
 }else{
 finish(makeProviderError('Groq stream loi: '+(e&&e.message||'timeout'),'groq',false,0));
@@ -1317,13 +1495,13 @@ pump();
 });
 }).catch(function(e){
 cleanup();
-if(userStopped||(outerSignal&&outerSignal.aborted))throw makeAbortError();
+if(outerSignal&&outerSignal.aborted)throw makeAbortError();
 throw e;
 });
 }
 
 /* ===== GOI API GEMINI (STREAM SSE + 65K TOKENS + GOOGLE SEARCH + THINKING) ===== */
-function buildGeminiContents(extraTurns){
+function buildGeminiContents(extraTurns,skipHistory){
 var contents=[];
 function pushTurn(role,txt){
 txt=String(txt||'').trim();
@@ -1332,9 +1510,11 @@ var last=contents[contents.length-1];
 if(last&&last.role===role){last.parts[0].text+='\n\n'+txt;}
 else{contents.push({role:role,parts:[{text:txt}]});}
 }
+if(!skipHistory){
 userData.chatHistory.slice(-36).forEach(function(msg){
 pushTurn(msg.role==='user'?'user':'model',msg.content);
 });
+}
 extraTurns.forEach(function(t){
 pushTurn(t.role==='user'?'user':'model',t.content);
 });
@@ -1354,7 +1534,7 @@ function geminiBody(extraTurns,systemPrompt,opts){
 opts=opts||{};
 var body={
 system_instruction:{parts:[{text:systemPrompt}]},
-contents:buildGeminiContents(extraTurns),
+contents:buildGeminiContents(extraTurns,!!opts.skipHistory),
 generationConfig:{
 temperature:SMART_MODE==='fast'?0.6:(SMART_MODE==='deep'?0.7:0.8),
 topP:0.95,
@@ -1470,7 +1650,7 @@ buf=buf.slice(idx+1);
 }
 pump();
 }).catch(function(e){
-if(userStopped||(outerSignal&&outerSignal.aborted)){
+if(outerSignal&&outerSignal.aborted){
 finish(makeAbortError());
 }else{
 finish(makeProviderError(ctrl&&ctrl.signal&&ctrl.signal.aborted?'Gemini bi huy do qua thoi gian - chuyen model khac.':('Gemini stream loi: '+(e&&e.message||'unknown')),'gemini',false,0));
@@ -1481,17 +1661,18 @@ pump();
 });
 }).catch(function(e){
 clearTimers();
-if(userStopped||(outerSignal&&outerSignal.aborted))throw makeAbortError();
+if(outerSignal&&outerSignal.aborted)throw makeAbortError();
 throw e;
 });
 }
 
-function callGemini(extraTurns,systemPrompt,model,onDelta,outerSignal,allowSearch){
-var primaryOpts={maxOutputTokens:65536,useSearch:!!allowSearch};
+function callGemini(extraTurns,systemPrompt,model,onDelta,outerSignal,allowSearch,reqOpts){
+reqOpts=reqOpts||{};
+var primaryOpts={maxOutputTokens:65536,useSearch:!!allowSearch,skipHistory:!!reqOpts.skipHistory};
 return callGeminiOnce(extraTurns,systemPrompt,model,onDelta,outerSignal,primaryOpts).catch(function(e){
 /* Neu model khong ho tro google_search hoac 65536 output tokens -> thu lai an toan khong tools/8192 */
 if(e&&!e.isUserAbort&&!e.isAuthError&&e.status===400){
-return callGeminiOnce(extraTurns,systemPrompt,model,onDelta,outerSignal,{maxOutputTokens:8192,useSearch:false});
+return callGeminiOnce(extraTurns,systemPrompt,model,onDelta,outerSignal,{maxOutputTokens:8192,useSearch:false,skipHistory:!!reqOpts.skipHistory});
 }
 throw e;
 });
@@ -1553,7 +1734,7 @@ var chain=buildChain(opts.preferItem);
 var failedAuth={};
 var lastErr=null;var i=0;
 function tryNext(){
-if(userStopped||(outerSignal&&outerSignal.aborted))return Promise.reject(makeAbortError());
+if(outerSignal&&outerSignal.aborted)return Promise.reject(makeAbortError());
 while(i<chain.length&&failedAuth[chain[i].p]){i++;}
 if(i>=chain.length){
 return Promise.reject(lastErr||new Error('Tat ca bo may deu ban, thu lai sau 10s.'));
@@ -1561,11 +1742,14 @@ return Promise.reject(lastErr||new Error('Tat ca bo may deu ban, thu lai sau 10s
 var item=chain[i];i++;
 var label=item.p==='gemini'?item.m:item.m.split('/').pop();
 var prefix=opts.roundLabel?(opts.roundLabel+' • '):'';
+if(!opts.silentStatus){
 refreshStatus('● <b>'+escapeHtml(label)+'</b> • '+prefix+'Dang xu ly...','#10a37f');
+}
 var turns=promptBuilder(item.p);
+var reqOpts={skipHistory:!!opts.skipHistory};
 var p=item.p==='gemini'
-?callGemini(turns,systemPrompt,item.m,onDelta,outerSignal,opts.allowSearch)
-:callGroqStream(turns,systemPrompt,item.m,onDelta,outerSignal);
+?callGemini(turns,systemPrompt,item.m,onDelta,outerSignal,opts.allowSearch,reqOpts)
+:callGroqStream(turns,systemPrompt,item.m,onDelta,outerSignal,reqOpts);
 return p.then(function(res){
 res.usedItem=item;
 return res;
@@ -1579,18 +1763,20 @@ return tryNext();
 return tryNext();
 }
 
-function runCompleteAI(baseUserPrompt,filesForPrompt,webContext,onProgress,outerSignal,existingPrefix){
+function runCompleteAI(baseUserPrompt,filesForPrompt,webContext,onProgress,outerSignal,existingPrefix,extraOpts){
+extraOpts=extraOpts||{};
 if(!isConfigured()){
 showSettings();
 return Promise.reject(new Error('Chua cau hinh API Key hoac Proxy. Bam nut ⚙️ o goc phai de nhap Gemini/Groq API Key hoac URL Cloudflare Worker.'));
 }
-var sp=buildPrompt(searchMemory(baseUserPrompt));
+var sp=extraOpts.systemPromptOverride||buildPrompt(searchMemory(baseUserPrompt));
 var totalText=existingPrefix||'';
 var totalThought='';
 var allSources=[];
 var usedItem=null;
 var round=0;
-var allowSearch=WEB_CHECK&&!webContext; /* Neu chua co URL cu the ma Web Check BAT -> bat Google Search Grounding */
+var allowSearch=(typeof extraOpts.allowSearch==='boolean')?extraOpts.allowSearch:(WEB_CHECK&&!webContext);
+var maxRounds=(typeof extraOpts.maxRounds==='number')?extraOpts.maxRounds:MAX_CONTINUE_ROUNDS;
 
 function makePromptBuilder(continuationText){
 return function(provider){
@@ -1599,7 +1785,6 @@ var fullUser=[baseUserPrompt,webContext,fileCtx].filter(Boolean).join('\n\n');
 if(!continuationText){
 return [{role:'user',content:fullUser}];
 }
-/* Giu du ngu canh cuoi (toi da 28k ky tu) de AI viet noi chinh xac khong bi lap */
 var tailAssistant=continuationText.length>28000?('...\n'+continuationText.slice(-28000)):continuationText;
 return [
 {role:'user',content:fullUser},
@@ -1623,7 +1808,7 @@ var mergedThought=chunk.thought?(baseThought?(baseThought+'\n\n'+chunk.thought):
 if(onProgress)onProgress({text:mergedText,thought:mergedThought,round:round});
 },
 outerSignal,
-{preferItem:usedItem,roundLabel:roundLabel,allowSearch:allowSearch&&(round===1)}
+{preferItem:usedItem,roundLabel:roundLabel,allowSearch:allowSearch&&(round===1),skipHistory:!!extraOpts.skipHistory,silentStatus:!!extraOpts.silentStatus}
 ).then(function(res){
 usedItem=res.usedItem||usedItem;
 totalText=baseLen?stitchContinuation(baseLen,res.text):res.text;
@@ -1631,11 +1816,13 @@ if(res.thought)totalThought=baseThought?(baseThought+'\n\n'+res.thought):res.tho
 if(Array.isArray(res.sources))allSources=allSources.concat(res.sources);
 if(onProgress)onProgress({text:totalText,thought:totalThought,round:round});
 
-if(AUTO_CONTINUE&&!userStopped&&!(outerSignal&&outerSignal.aborted)&&round<=MAX_CONTINUE_ROUNDS&&isTruncatedResult(res)){
+if(AUTO_CONTINUE&&!(outerSignal&&outerSignal.aborted)&&round<=maxRounds&&isTruncatedResult(res)){
 return runRound();
 }
+if(!extraOpts.silentStatus){
 var label=usedItem?(usedItem.p==='gemini'?('Gemini • '+usedItem.m):('Groq • '+usedItem.m.split('/').pop())):'AI';
 refreshStatus('● '+escapeHtml(label)+' • San sang','#10a37f');
+}
 return {text:totalText,thought:totalThought,sources:allSources,usedItem:usedItem};
 });
 }
@@ -1991,18 +2178,735 @@ refreshStatus();
 }catch(e){}
 }
 
+/* ===== HE THONG NHIEM VU GIONG GEMINI (TASKS / AGENT MISSIONS & SCHEDULE) ===== */
+var activeMainTab='chat';
+var tasksList=[];
+var taskFilter='all';
+var taskPendingFiles=[];
+var taskFileMemory={}; /* taskId -> files[] giu trong RAM phien */
+var taskRunningId=null;
+var taskAbortCtrl=null;
+var taskSchedulerTimer=null;
+
+function loadTasks(){
+try{
+var raw=JSON.parse(localStorage.getItem('thzefoy_tasks_v1'));
+if(Array.isArray(raw)){
+tasksList=raw.map(function(t){
+if(t&&t.status==='running'){t.status='stopped';}
+return t;
+});
+}
+}catch(e){tasksList=[];}
+}
+function saveTasks(){
+try{
+var slim=tasksList.slice(0,25).map(function(t){
+return {
+id:t.id,title:t.title,goal:t.goal,depth:t.depth,
+scheduleType:t.scheduleType,scheduleTime:t.scheduleTime,scheduleEnabled:!!t.scheduleEnabled,
+nextRunAt:t.nextRunAt||0,status:t.status,createdAt:t.createdAt,lastRunAt:t.lastRunAt||0,
+fileNames:t.fileNames||[],webReports:t.webReports||[],sources:(t.sources||[]).slice(0,8),
+steps:(t.steps||[]).map(function(s){
+return {title:s.title,detail:s.detail||'',status:s.status,elapsedMs:s.elapsedMs||0,output:String(s.output||'').slice(0,40000)};
+}),
+finalOutput:String(t.finalOutput||'').slice(0,80000),
+error:t.error||''
+};
+});
+localStorage.setItem('thzefoy_tasks_v1',JSON.stringify(slim));
+}catch(e){
+try{localStorage.setItem('thzefoy_tasks_v1',JSON.stringify(tasksList.slice(0,8)));}catch(_){}
+}
+}
+
+function switchMainTab(tab){
+activeMainTab=(tab==='tasks')?'tasks':'chat';
+var tc=document.getElementById('tab-chat');
+var tt=document.getElementById('tab-tasks');
+var ca=document.getElementById('chat-area');
+var ci=document.getElementById('chat-input-area');
+var ta=document.getElementById('tasks-area');
+if(tc){tc.classList.toggle('active',activeMainTab==='chat');tc.setAttribute('aria-selected',activeMainTab==='chat'?'true':'false');}
+if(tt){tt.classList.toggle('active',activeMainTab==='tasks');tt.setAttribute('aria-selected',activeMainTab==='tasks'?'true':'false');}
+if(ca)ca.style.display=(activeMainTab==='chat')?'':'none';
+if(ci)ci.style.display=(activeMainTab==='chat')?'':'none';
+if(ta)ta.classList.toggle('active',activeMainTab==='tasks');
+if(activeMainTab==='tasks'){renderTaskList();}
+else{scrollToBottom();}
+}
+
+function updateTasksBadge(){
+var badge=document.getElementById('tasks-tab-badge');
+var statTotal=document.getElementById('task-stat-total');
+var statSched=document.getElementById('task-stat-sched');
+var schedCount=tasksList.filter(function(t){return t.scheduleType!=='once_now'&&t.scheduleEnabled;}).length;
+if(statTotal)statTotal.textContent='📋 '+tasksList.length+' nhiệm vụ';
+if(statSched)statSched.textContent='⏰ '+schedCount+' hẹn giờ';
+if(!badge)return;
+if(taskRunningId){
+badge.className='tab-badge show running';
+badge.textContent='1';
+}else if(schedCount>0){
+badge.className='tab-badge show';
+badge.textContent=String(schedCount);
+}else{
+badge.className='tab-badge';
+badge.textContent='';
+}
+}
+
+function applyTaskTemplate(key){
+var titleEl=document.getElementById('task-title-input');
+var goalEl=document.getElementById('task-goal-input');
+var depthEl=document.getElementById('task-depth-select');
+var templates={
+web_audit:{
+title:'Kiểm tra & Audit Website toàn diện',
+goal:'Kiểm tra trực tiếp trang web: https://thuyenelyza.github.io/AI-ThZeFoy/\n1. Đánh giá tốc độ, HTTP status, cấu trúc HTML/CSS/JS.\n2. Chỉ ra các lỗi giao diện, bảo mật, SEO hoặc hiệu năng.\n3. Đề xuất code sửa hoàn chỉnh từng mục.',
+depth:'auto'
+},
+code_fix:{
+title:'Phân tích & Sửa lỗi dự án nguồn',
+goal:'Phân tích toàn bộ dự án/tệp đính kèm (.zip/.java/.txt): vẽ kiến trúc thư mục, tìm tất cả lỗi logic/biên dịch/rò rỉ bộ nhớ, và viết lại mã nguồn đã sửa hoàn chỉnh 100%.',
+depth:'deep'
+},
+build_app:{
+title:'Lập kế hoạch & Code ứng dụng hoàn chỉnh',
+goal:'Thiết kế kiến trúc, chia module, viết code đầy đủ 100% chạy được ngay (không lược bớt) và kèm hướng dẫn cài đặt/chạy chi tiết cho yêu cầu: [nhập ý tưởng ứng dụng của bạn].',
+depth:'deep'
+},
+research:{
+title:'Nghiên cứu chuyên sâu & Tổng hợp báo cáo',
+goal:'Tìm kiếm thông tin mới nhất trên web, so sánh đa chiều ưu/nhược điểm, số liệu thực tế và lập báo cáo có cấu trúc kèm bảng tổng hợp cho chủ đề: [nhập chủ đề].',
+depth:'auto'
+}
+};
+var tpl=templates[key];
+if(!tpl)return;
+if(titleEl)titleEl.value=tpl.title;
+if(goalEl){goalEl.value=tpl.goal;goalEl.focus();}
+if(depthEl)depthEl.value=tpl.depth;
+showToast('✨ Đã điền mẫu nhiệm vụ — bạn có thể chỉnh lại rồi bấm Bắt đầu!');
+}
+
+function onTaskScheduleTypeChange(){
+var sel=document.getElementById('task-sched-select');
+var tw=document.getElementById('task-time-wrap');
+var btn=document.getElementById('task-run-btn');
+var v=sel?sel.value:'once_now';
+if(tw)tw.style.display=(v==='daily'||v==='at_time')?'flex':'none';
+if(btn&&!taskRunningId){
+btn.textContent=(v==='once_now')?'🚀 Bắt đầu nhiệm vụ':'⏰ Lưu & Lên lịch nhiệm vụ';
+}
+}
+
+function clearTaskComposer(){
+var ti=document.getElementById('task-title-input');
+var gi=document.getElementById('task-goal-input');
+if(ti)ti.value='';
+if(gi)gi.value='';
+taskPendingFiles=[];
+renderTaskAttachChips();
+}
+
+function renderTaskAttachChips(){
+var box=document.getElementById('task-attach-list');
+if(!box)return;
+if(!taskPendingFiles.length){
+box.classList.remove('has-files');
+box.innerHTML='';
+return;
+}
+box.classList.add('has-files');
+box.innerHTML=taskPendingFiles.map(function(f,idx){
+var extra=f.isZip?(f.extractedCount+'/'+f.totalEntries+' tệp • '):'';
+return '<div class="attach-chip">'
++'<span>'+fileIcon(f.name)+' '+escapeHtml(f.name)+'</span>'
++'<span class="meta">('+formatBytes(f.size)+' • '+extra+Math.round(f.textLength/1000)+'k ký tự)</span>'
++'<button type="button" onclick="removeTaskFile('+idx+')" title="Bỏ tệp">×</button>'
++'</div>';
+}).join('');
+}
+function removeTaskFile(idx){
+taskPendingFiles.splice(idx,1);
+renderTaskAttachChips();
+}
+function handleTaskFiles(fileList){
+if(!fileList||!fileList.length)return;
+var files=Array.prototype.slice.call(fileList);
+var i=0;
+function next(){
+if(i>=files.length){renderTaskAttachChips();return;}
+var f=files[i++];
+if(f.size>MAX_FILE_BYTES){showToast('⚠️ '+f.name+' vượt quá 100MB!');return next();}
+var isZip=/\.zip$/i.test(f.name)||/zip/i.test(f.type||'');
+var p=isZip?unpackZipFile(f):readSingleTextFile(f);
+p.then(function(obj){
+taskPendingFiles.push(obj);
+renderTaskAttachChips();
+showToast('✅ Đã đính kèm '+f.name+' vào nhiệm vụ');
+next();
+}).catch(function(err){
+showToast('❌ '+(err&&err.message||'Lỗi đọc file '+f.name));
+next();
+});
+}
+next();
+}
+
+function computeNextRunAt(scheduleType,timeStr,fromMs){
+var now=fromMs||Date.now();
+if(scheduleType==='every_15m')return now+15*60*1000;
+if(scheduleType==='every_1h')return now+60*60*1000;
+if(scheduleType==='daily'||scheduleType==='at_time'){
+var parts=String(timeStr||'08:00').split(':');
+var hh=parseInt(parts[0],10)||8;
+var mm=parseInt(parts[1],10)||0;
+var d=new Date(now);
+d.setSeconds(0,0);
+d.setHours(hh,mm,0,0);
+if(d.getTime()<=now+5000){d.setDate(d.getDate()+1);}
+return d.getTime();
+}
+return 0;
+}
+
+function formatScheduleLabel(t){
+if(!t||t.scheduleType==='once_now')return '';
+if(t.scheduleType==='every_15m')return 'Lặp mỗi 15 phút';
+if(t.scheduleType==='every_1h')return 'Lặp mỗi 1 giờ';
+if(t.scheduleType==='daily')return 'Hằng ngày '+(t.scheduleTime||'08:00');
+if(t.scheduleType==='at_time')return '1 lần lúc '+(t.scheduleTime||'08:00');
+return '';
+}
+
+function formatClockTime(ts){
+if(!ts)return '';
+var d=new Date(ts);
+var hh=String(d.getHours()).padStart(2,'0');
+var mm=String(d.getMinutes()).padStart(2,'0');
+var dd=String(d.getDate()).padStart(2,'0');
+var mo=String(d.getMonth()+1).padStart(2,'0');
+return hh+':'+mm+' '+dd+'/'+mo;
+}
+
+function setTaskFilter(f){
+taskFilter=f;
+document.querySelectorAll('.task-filter-pill').forEach(function(el){
+el.classList.toggle('active',el.getAttribute('data-filter')===f);
+});
+renderTaskList();
+}
+
+function setTaskRunningUI(running){
+var runBtn=document.getElementById('task-run-btn');
+var stopBtn=document.getElementById('task-stop-btn');
+if(runBtn)runBtn.disabled=!!running;
+if(stopBtn)stopBtn.classList.toggle('show',!!running);
+updateTasksBadge();
+}
+
+function parsePlanSteps(rawText,depth){
+var maxSteps=(depth==='deep')?6:5;
+var cleaned=String(rawText||'').trim();
+/* 1. Thu tach mang JSON tu phan hoi */
+var jsonMatch=cleaned.match(/\[[\s\S]*\]/);
+if(jsonMatch){
+try{
+var arr=JSON.parse(jsonMatch[0]);
+if(Array.isArray(arr)&&arr.length){
+var out=[];
+arr.slice(0,maxSteps).forEach(function(item,idx){
+if(typeof item==='string'&&item.trim()){
+out.push({title:item.trim(),detail:'',status:'pending',output:'',elapsedMs:0});
+}else if(item&&typeof item==='object'&&(item.title||item.step||item.name)){
+out.push({
+title:String(item.title||item.step||item.name).trim(),
+detail:String(item.detail||item.description||'').trim(),
+status:'pending',output:'',elapsedMs:0
+});
+}
+});
+if(out.length)return out;
+}
+}catch(e){}
+}
+/* 2. Du phong: tach danh sach danh so 1. 2. 3. */
+var lines=cleaned.split(/\n+/).map(function(l){return l.trim();}).filter(Boolean);
+var steps=[];
+lines.forEach(function(l){
+var m=l.match(/^(?:\d+[\.\)\:]|[-*•])\s+(.+)/);
+if(m&&m[1]&&steps.length<maxSteps){
+var t=m[1].replace(/\*\*/g,'').trim();
+if(t.length>4)steps.push({title:t.slice(0,140),detail:'',status:'pending',output:'',elapsedMs:0});
+}
+});
+if(steps.length>=2)return steps;
+/* 3. Mac dinh 3 buoc chuan */
+return [
+{title:'Phân tích yêu cầu & dữ liệu đầu vào',detail:'Đọc kỹ mục tiêu, tệp đính kèm và dữ liệu web thực tế.',status:'pending',output:'',elapsedMs:0},
+{title:'Thực thi giải pháp chi tiết',detail:'Triển khai đầy đủ mã nguồn / phương án giải quyết không lược bớt.',status:'pending',output:'',elapsedMs:0},
+{title:'Kiểm tra lỗi & Tổng hợp kết quả cuối',detail:'Rà soát edge-case, xác minh độ chính xác và hướng dẫn sử dụng.',status:'pending',output:'',elapsedMs:0}
+];
+}
+
+function buildTaskSystemPrompt(){
+return buildPrompt('')+'\n\n[CHẾ ĐỘ THỰC THI NHIỆM VỤ TỰ ĐỘNG (GEMINI TASK ENGINE)]\n'+
+'- Làm việc theo quy trình chuyên nghiệp, chính xác, đầy đủ 100%, tuyệt đối không cắt ngắn hay viết placeholder "// ...".\n'+
+'- Khi được yêu cầu lập kế hoạch JSON, chỉ trả về JSON hợp lệ.\n'+
+'- Khi thực thi từng bước, trình bày rõ ràng bằng Markdown có code block hoàn chỉnh và bám sát kết quả các bước trước.';
+}
+
+function createAndRunTask(){
+var titleEl=document.getElementById('task-title-input');
+var goalEl=document.getElementById('task-goal-input');
+var depthEl=document.getElementById('task-depth-select');
+var schedEl=document.getElementById('task-sched-select');
+var timeEl=document.getElementById('task-time-input');
+
+var goal=(goalEl?goalEl.value:'').trim();
+var attached=taskPendingFiles.slice();
+if(!goal&&!attached.length){
+showToast('⚠️ Hãy nhập mục tiêu nhiệm vụ hoặc đính kèm file trước!');
+if(goalEl)goalEl.focus();
+return;
+}
+if(!goal&&attached.length){
+goal='Phân tích chi tiết các tệp đính kèm, tìm lỗi và đề xuất giải pháp hoàn chỉnh.';
+}
+if(!isConfigured()){
+showToast('🔑 Vui lòng cài đặt API Key hoặc Proxy trong ⚙️ trước!');
+showSettings();
+return;
+}
+
+var title=(titleEl?titleEl.value:'').trim();
+if(!title){
+title=goal.split('\n')[0].replace(/https?:\/\/\S+/g,'').trim().slice(0,68)||'Nhiệm vụ mới';
+}
+var depth=depthEl?depthEl.value:'auto';
+var scheduleType=schedEl?schedEl.value:'once_now';
+var scheduleTime=timeEl?timeEl.value:'08:00';
+var isScheduled=(scheduleType!=='once_now');
+
+var task={
+id:'task_'+Date.now()+'_'+Math.floor(Math.random()*1000),
+title:title,
+goal:goal,
+depth:depth,
+scheduleType:scheduleType,
+scheduleTime:scheduleTime,
+scheduleEnabled:isScheduled,
+nextRunAt:isScheduled?computeNextRunAt(scheduleType,scheduleTime):0,
+status:isScheduled?'scheduled':'idle',
+createdAt:Date.now(),
+lastRunAt:0,
+fileNames:attached.map(function(f){return f.name+' ('+formatBytes(f.size)+')';}),
+webReports:[],
+sources:[],
+steps:[],
+finalOutput:'',
+error:''
+};
+if(attached.length){taskFileMemory[task.id]=attached;}
+tasksList.unshift(task);
+saveTasks();
+clearTaskComposer();
+renderTaskList();
+updateTasksBadge();
+
+if(isScheduled){
+showToast('⏰ Đã lên lịch nhiệm vụ "'+task.title+'" ('+formatScheduleLabel(task)+'). Bạn cũng có thể bấm ▶ Chạy ngay!');
+}else{
+runTaskById(task.id);
+}
+}
+
+function stopRunningTask(){
+if(!taskRunningId)return;
+if(taskAbortCtrl){try{taskAbortCtrl.abort();}catch(e){}}
+showToast('⏹ Đang dừng nhiệm vụ...');
+}
+
+function runTaskById(taskId){
+if(taskRunningId){
+showToast('⚠️ Đang có một nhiệm vụ chạy. Hãy chờ xong hoặc bấm ⏹ Dừng.');
+return;
+}
+var task=tasksList.find(function(t){return t.id===taskId;});
+if(!task)return;
+if(!isConfigured()){
+showToast('🔑 Chưa cấu hình API Key hoặc Proxy!');
+showSettings();
+return;
+}
+
+taskRunningId=task.id;
+taskAbortCtrl=null;try{taskAbortCtrl=new AbortController();}catch(e){}
+var signal=taskAbortCtrl?taskAbortCtrl.signal:undefined;
+var files=taskFileMemory[task.id]||(sessionFileBank.length&&task.fileNames&&task.fileNames.length?sessionFileBank.slice(-3):[]);
+
+task.status='running';
+task.error='';
+task.lastRunAt=Date.now();
+task.webReports=[];
+task.sources=[];
+task.finalOutput='';
+task.steps=[{title:'Đang phân tích & lập kế hoạch nhiệm vụ...',detail:'',status:'running',output:'',elapsedMs:0}];
+saveTasks();
+setTaskRunningUI(true);
+renderTaskList();
+
+var taskSP=buildTaskSystemPrompt();
+var webContext='';
+
+inspectUrlsInMessage(task.goal,signal).then(function(reports){
+if(signal&&signal.aborted)throw makeAbortError();
+task.webReports=reports||[];
+webContext=formatWebInspectionContext(task.webReports);
+renderTaskList();
+
+if(task.depth==='single'){
+task.steps=[{title:'Thực thi nhiệm vụ trực tiếp',detail:task.goal.slice(0,160),status:'pending',output:'',elapsedMs:0}];
+renderTaskList();
+return;
+}
+
+var planCount=(task.depth==='deep')?'5 đến 6':'3 đến 5';
+var planPrompt='Hãy chia mục tiêu sau thành '+planCount+' bước thực thi cụ thể, logic, theo thứ tự.\n'+
+'CHỈ trả về một mảng JSON hợp lệ theo định dạng: [{"title":"Tên bước ngắn gọn","detail":"Việc cần làm ở bước này"}]\n\n'+
+'MỤC TIÊU NHIỆM VỤ:\n'+task.goal;
+return runCompleteAI(
+planPrompt,
+files,
+webContext,
+null,
+signal,
+'',
+{systemPromptOverride:taskSP,skipHistory:true,silentStatus:true,allowSearch:false,maxRounds:1}
+).then(function(planRes){
+if(signal&&signal.aborted)throw makeAbortError();
+task.steps=parsePlanSteps(planRes.text,task.depth);
+saveTasks();
+renderTaskList();
+});
+}).then(function(){
+var stepIdx=0;
+var completedSummaries=[];
+
+function runNextStep(){
+if(signal&&signal.aborted)return Promise.reject(makeAbortError());
+if(stepIdx>=task.steps.length)return Promise.resolve();
+var st=task.steps[stepIdx];
+var curNum=stepIdx+1;
+var totalSteps=task.steps.length;
+st.status='running';
+st.output='';
+var t0=Date.now();
+renderTaskList();
+refreshStatus('● 🎯 Nhiệm vụ ('+curNum+'/'+totalSteps+'): '+escapeHtml(st.title.slice(0,32)),'#2563eb');
+
+var prevCtx=completedSummaries.length
+?('\n\n[KẾT QUẢ CÁC BƯỚC TRƯỚC ĐÃ HOÀN THÀNH]\n'+completedSummaries.join('\n\n'))
+:'';
+var stepPrompt='MỤC TIÊU TỔNG THỂ CỦA NHIỆM VỤ:\n'+task.goal+
+'\n\nTOÀN BỘ KẾ HOẠCH ('+totalSteps+' bước):\n'+
+task.steps.map(function(x,k){return (k+1)+'. '+x.title+(k===stepIdx?'  <-- [BƯỚC HIỆN TẠI]':'');}).join('\n')+
+prevCtx+
+'\n\nHÃY THỰC HIỆN CHI TIẾT BƯỚC '+curNum+'/'+totalSteps+': "'+st.title+'"'+
+(st.detail?('\nYêu cầu cụ thể: '+st.detail):'')+
+'\nTrình bày đầy đủ, rõ ràng, có code chạy được ngay nếu liên quan. Không lặp lại toàn bộ các bước trước.';
+
+var lastPaint=0;
+return runCompleteAI(
+stepPrompt,
+files,
+webContext,
+function(prog){
+st.output=prog.text||'';
+var now=Date.now();
+if(now-lastPaint>=140){
+lastPaint=now;
+updateLiveStepDom(task.id,stepIdx,st.output);
+}
+},
+signal,
+'',
+{systemPromptOverride:taskSP,skipHistory:true,silentStatus:true,allowSearch:WEB_CHECK&&!webContext&&(stepIdx===0)}
+).then(function(res){
+st.output=res.text||'';
+st.status='done';
+st.elapsedMs=Date.now()-t0;
+if(Array.isArray(res.sources)&&res.sources.length){
+task.sources=(task.sources||[]).concat(res.sources);
+}
+completedSummaries.push('### Bước '+curNum+': '+st.title+'\n'+st.output.slice(0,6000));
+stepIdx++;
+saveTasks();
+renderTaskList();
+return runNextStep();
+});
+}
+return runNextStep();
+}).then(function(){
+if(signal&&signal.aborted)throw makeAbortError();
+/* Tong hop bao cao hoan chinh */
+task.finalOutput='# '+task.title+'\n\n'+task.steps.map(function(s,idx){
+return '## Bước '+(idx+1)+': '+s.title+'\n\n'+(s.output||'');
+}).join('\n\n---\n\n');
+task.status=(task.scheduleType!=='once_now'&&task.scheduleEnabled)?'scheduled':'done';
+if(task.scheduleType==='at_time'){
+task.scheduleEnabled=false;
+task.nextRunAt=0;
+task.status='done';
+}else if(task.scheduleType!=='once_now'&&task.scheduleEnabled){
+task.nextRunAt=computeNextRunAt(task.scheduleType,task.scheduleTime,Date.now());
+}
+userData.totalUsed+=1;
+saveData();
+taskRunningId=null;
+taskAbortCtrl=null;
+saveTasks();
+setTaskRunningUI(false);
+refreshStatus();
+renderTaskList();
+showToast('✅ Hoàn thành nhiệm vụ: '+task.title);
+}).catch(function(err){
+var aborted=!!((signal&&signal.aborted)||(err&&err.isUserAbort));
+task.steps.forEach(function(s){
+if(s.status==='running'){s.status=aborted?'stopped':'error';}
+});
+var doneParts=task.steps.filter(function(s){return s.output&&s.output.trim();});
+if(doneParts.length){
+task.finalOutput='# '+task.title+(aborted?' (Đã dừng giữa chừng)':'')+'\n\n'+doneParts.map(function(s,idx){
+return '## Bước '+(idx+1)+': '+s.title+'\n\n'+s.output;
+}).join('\n\n---\n\n');
+}
+if(aborted){
+task.status='stopped';
+task.error='Người dùng đã dừng nhiệm vụ.';
+}else{
+task.status='error';
+task.error=(err&&err.message)||'Lỗi khi chạy nhiệm vụ.';
+showToast('❌ Nhiệm vụ lỗi: '+task.error);
+}
+if(task.scheduleType!=='once_now'&&task.scheduleEnabled&&!aborted){
+task.nextRunAt=computeNextRunAt(task.scheduleType,task.scheduleTime,Date.now());
+}
+taskRunningId=null;
+taskAbortCtrl=null;
+saveTasks();
+setTaskRunningUI(false);
+refreshStatus();
+renderTaskList();
+});
+}
+
+function updateLiveStepDom(taskId,stepIdx,text){
+var el=document.getElementById('step-body-'+taskId+'-'+stepIdx);
+if(!el)return;
+el.innerHTML=renderMarkdown(text||'');
+}
+
+function copyTaskResult(taskId,btn){
+var task=tasksList.find(function(t){return t.id===taskId;});
+if(!task)return;
+var text=task.finalOutput||task.steps.map(function(s,i){return '## Bước '+(i+1)+': '+s.title+'\n'+s.output;}).join('\n\n')||task.goal;
+copyToClipboard(text).then(function(){
+if(btn)flashCopied(btn,'✅ Đã sao chép','📋 Sao chép kết quả');
+else showToast('✅ Đã sao chép kết quả nhiệm vụ!');
+}).catch(function(){showToast('❌ Không sao chép được');});
+}
+
+function downloadTaskResult(taskId){
+var task=tasksList.find(function(t){return t.id===taskId;});
+if(!task||!task.finalOutput){showToast('Chưa có báo cáo để tải.');return;}
+var slug=task.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'nhiem-vu';
+var blob=new Blob([task.finalOutput],{type:'text/markdown;charset=utf-8'});
+var url=URL.createObjectURL(blob);
+var a=document.createElement('a');
+a.href=url;a.download=slug+'.md';
+document.body.appendChild(a);a.click();document.body.removeChild(a);
+setTimeout(function(){URL.revokeObjectURL(url);},1000);
+showToast('💾 Đã tải báo cáo '+slug+'.md');
+}
+
+function sendTaskToChat(taskId){
+var task=tasksList.find(function(t){return t.id===taskId;});
+if(!task)return;
+var summary=task.finalOutput||task.goal;
+userData.chatHistory.push({role:'user',content:'[NHIỆM VỤ: '+task.title+']\n'+task.goal});
+userData.chatHistory.push({role:'ai',content:summary.slice(0,24000)});
+if(userData.chatHistory.length>100)userData.chatHistory=userData.chatHistory.slice(-100);
+saveData();
+appendMessage('ai','🎯 **Đã chuyển kết quả nhiệm vụ "'+task.title+'" sang Chat:**\n\n'+summary,{userPrompt:task.goal,webReports:task.webReports,sources:task.sources});
+switchMainTab('chat');
+showToast('💬 Đã đưa kết quả sang Chat — bạn có thể hỏi tiếp ngay!');
+}
+
+function toggleTaskSchedule(taskId,checked){
+var task=tasksList.find(function(t){return t.id===taskId;});
+if(!task)return;
+task.scheduleEnabled=!!checked;
+if(task.scheduleEnabled){
+task.nextRunAt=computeNextRunAt(task.scheduleType,task.scheduleTime,Date.now());
+if(task.status!=='running')task.status='scheduled';
+showToast('⏰ Đã BẬT lịch: '+formatScheduleLabel(task)+' (lần tới: '+formatClockTime(task.nextRunAt)+')');
+}else{
+task.nextRunAt=0;
+if(task.status==='scheduled')task.status=task.finalOutput?'done':'idle';
+showToast('⏸ Đã TẮT lịch hẹn giờ cho "'+task.title+'"');
+}
+saveTasks();
+updateTasksBadge();
+renderTaskList();
+}
+
+function deleteTask(taskId){
+if(taskRunningId===taskId){
+stopRunningTask();
+}
+tasksList=tasksList.filter(function(t){return t.id!==taskId;});
+delete taskFileMemory[taskId];
+saveTasks();
+updateTasksBadge();
+renderTaskList();
+showToast('🗑️ Đã xóa nhiệm vụ.');
+}
+
+function renderTaskList(){
+var container=document.getElementById('task-list');
+updateTasksBadge();
+if(!container)return;
+var list=tasksList.filter(function(t){
+if(taskFilter==='running')return t.status==='running';
+if(taskFilter==='scheduled')return t.scheduleType!=='once_now';
+if(taskFilter==='done')return t.status==='done'||!!t.finalOutput;
+return true;
+});
+if(!list.length){
+container.innerHTML='<div class="task-empty">📭 Chưa có nhiệm vụ nào ở mục này.<br>Chọn một gợi ý nhanh ở trên hoặc nhập mục tiêu để AI tự lập kế hoạch &amp; thực hiện từng bước!</div>';
+return;
+}
+
+var statusMap={
+running:['running','🔄 Đang chạy'],
+done:['done','✅ Hoàn thành'],
+scheduled:['scheduled','⏰ Đã lên lịch'],
+stopped:['stopped','⏹ Đã dừng'],
+error:['error','⚠️ Lỗi'],
+idle:['idle','⏳ Sẵn sàng']
+};
+
+container.innerHTML=list.map(function(t){
+var stInfo=statusMap[t.status]||statusMap.idle;
+var totalSteps=(t.steps&&t.steps.length)||0;
+var doneSteps=(t.steps||[]).filter(function(s){return s.status==='done';}).length;
+var pct=totalSteps?Math.round((doneSteps/totalSteps)*100):(t.status==='done'?100:0);
+var schedLabel=formatScheduleLabel(t);
+var filesHtml=(t.fileNames&&t.fileNames.length)?('<div class="web-badges" style="margin-top:8px">'+t.fileNames.map(function(fn){return '<span class="msg-file-tag">📎 '+escapeHtml(fn)+'</span>';}).join('')+'</div>'):'';
+var webHtml=buildWebBadgesHtml(t.webReports);
+
+var stepsHtml='';
+if(totalSteps){
+stepsHtml='<div class="task-progress-wrap">'
++'<div class="task-progress-top"><span>Tiến độ thực thi ('+doneSteps+'/'+totalSteps+' bước)</span><span>'+pct+'%</span></div>'
++'<div class="task-progress-bar"><div class="task-progress-fill" style="width:'+pct+'%"></div></div>'
++'</div>'
++'<div class="task-steps">'
++t.steps.map(function(s,idx){
+var icon=(s.status==='done')?'✅':(s.status==='running'?'🔄':(s.status==='error'?'❌':(s.status==='stopped'?'⏹':'⬜')));
+var openAttr=(s.status==='running'||(totalSteps===1&&s.output))?' open':'';
+var dur=s.elapsedMs?((s.elapsedMs/1000).toFixed(1)+'s'):'';
+var bodyContent=s.output?renderMarkdown(s.output):(s.status==='running'?'<div class="typing"><div class="dots"><span></span><span></span><span></span></div><span>Đang thực thi bước này...</span></div>':'<p style="color:#64748b">Đang chờ đến lượt...</p>');
+return '<details class="task-step '+s.status+'"'+openAttr+'>'
++'<summary><span class="task-step-left"><span>'+icon+'</span><span class="task-step-title">Bước '+(idx+1)+': '+escapeHtml(s.title)+'</span></span><span class="task-step-time">'+escapeHtml(dur)+'</span></summary>'
++'<div class="task-step-body content" id="step-body-'+t.id+'-'+idx+'">'+bodyContent+'</div>'
++'</details>';
+}).join('')
++'</div>';
+}
+
+var finalHtml='';
+if(t.finalOutput&&t.status!=='running'){
+finalHtml='<div class="task-final-box">'
++'<div class="task-final-head"><span>🎯 Kết quả tổng hợp</span><span>'+Math.round(t.finalOutput.length/100)/10+'k ký tự</span></div>'
++'<details'+(totalSteps<=1?' open':'')+'><summary style="cursor:pointer;font-weight:700;font-size:.85em;color:#065f46;margin-bottom:6px">👁 Mở / Thu gọn toàn bộ báo cáo</summary>'
++'<div class="task-final-body content">'+renderMarkdown(t.finalOutput)+buildSourcesHtml(t.sources)+'</div>'
++'</details></div>';
+}
+
+var errHtml=t.error?('<div class="stopped-note" style="margin-top:8px">⚠️ '+escapeHtml(t.error)+'</div>'):'';
+var schedToggleHtml=(t.scheduleType!=='once_now')
+?('<label class="task-switch-label"><input type="checkbox" class="task-switch" '+(t.scheduleEnabled?'checked':'')+' onchange="toggleTaskSchedule(\''+t.id+'\',this.checked)"><span>'+(t.scheduleEnabled&&t.nextRunAt?('Chạy tiếp: '+formatClockTime(t.nextRunAt)):'Lịch đang tắt')+'</span></label>')
+:'';
+
+return '<article class="task-card '+(t.status==='running'?'running':'')+'" data-task-id="'+t.id+'">'
++'<div class="task-card-head"><div>'
++'<div class="task-card-title">'+escapeHtml(t.title)+'</div>'
++'<div class="task-card-meta">'
++'<span class="task-status-badge '+stInfo[0]+'">'+stInfo[1]+'</span>'
++(schedLabel?'<span class="task-status-badge scheduled">⏰ '+escapeHtml(schedLabel)+'</span>':'')
++(t.lastRunAt?'<span class="task-meta-txt">Chạy gần nhất: '+formatClockTime(t.lastRunAt)+'</span>':'<span class="task-meta-txt">Tạo lúc: '+formatClockTime(t.createdAt)+'</span>')
++'</div></div></div>'
++'<div class="task-card-goal">'+escapeHtml(t.goal)+'</div>'
++filesHtml+webHtml+stepsHtml+errHtml+finalHtml
++'<div class="task-card-actions">'
++'<div class="task-card-btns">'
++(t.status==='running'
+?'<button type="button" class="msg-act-btn" style="background:#fee2e2;color:#b91c1c;border-color:#fca5a5" onclick="stopRunningTask()">⏹ Dừng</button>'
+:'<button type="button" class="msg-act-btn" onclick="runTaskById(\''+t.id+'\')">▶ '+(t.finalOutput?'Chạy lại':'Chạy ngay')+'</button>')
++(t.finalOutput?'<button type="button" class="msg-act-btn" onclick="copyTaskResult(\''+t.id+'\',this)">📋 Sao chép kết quả</button>':'')
++(t.finalOutput?'<button type="button" class="msg-act-btn" onclick="downloadTaskResult(\''+t.id+'\')">💾 Tải .md</button>':'')
++(t.finalOutput?'<button type="button" class="msg-act-btn" onclick="sendTaskToChat(\''+t.id+'\')">💬 Hỏi tiếp ở Chat</button>':'')
++'<button type="button" class="msg-act-btn" style="color:#dc2626" onclick="deleteTask(\''+t.id+'\')">🗑️ Xóa</button>'
++'</div>'
++schedToggleHtml
++'</div>'
++'</article>';
+}).join('');
+
+container.querySelectorAll('.task-card .content').forEach(function(c){enhanceCodeBlocks(c);});
+}
+
+function startTaskScheduler(){
+if(taskSchedulerTimer)clearInterval(taskSchedulerTimer);
+taskSchedulerTimer=setInterval(function(){
+if(taskRunningId||!isConfigured())return;
+var now=Date.now();
+var due=tasksList.find(function(t){
+return t.scheduleType!=='once_now'&&t.scheduleEnabled&&t.nextRunAt&&now>=t.nextRunAt;
+});
+if(due){
+showToast('⏰ Đến giờ chạy nhiệm vụ tự động: '+due.title);
+runTaskById(due.id);
+}
+},15000);
+}
+
 function init(){
 var sel=document.getElementById('engine-select');
 if(sel)sel.value=ENGINE;
+loadTasks();
 refreshPills();
 refreshStatus();
 loadRemoteConfig();
 updateQuota();
+updateTasksBadge();
+startTaskScheduler();
 
 var fi=document.getElementById('file-input');
 if(fi){
 fi.addEventListener('change',function(){
 handleSelectedFiles(this.files);
+this.value='';
+});
+}
+var tfi=document.getElementById('task-file-input');
+if(tfi){
+tfi.addEventListener('change',function(){
+handleTaskFiles(this.files);
 this.value='';
 });
 }
@@ -2027,14 +2931,18 @@ if(dragDepth>0){
 e.preventDefault();dragDepth=0;
 if(dropOverlay)dropOverlay.classList.remove('active');
 if(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files.length){
-handleSelectedFiles(e.dataTransfer.files);
+if(activeMainTab==='tasks')handleTaskFiles(e.dataTransfer.files);
+else handleSelectedFiles(e.dataTransfer.files);
 }
 }
 });
 
 /* Phim tat Escape de Dung nhanh */
 document.addEventListener('keydown',function(e){
-if(e.key==='Escape'&&isGenerating){stopGeneration();}
+if(e.key==='Escape'){
+if(activeMainTab==='tasks'&&taskRunningId){stopRunningTask();}
+else if(isGenerating){stopGeneration();}
+}
 });
 
 var ta=document.getElementById('user-input');
