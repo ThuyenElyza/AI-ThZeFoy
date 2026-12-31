@@ -69,3 +69,22 @@ worker/wrangler.toml  # Cau hinh deploy Worker
 ---
 
 © ThZeFoy AI Team — Create By Thuyên
+---
+
+## API OpenAI-compatible (v2.4 bridge) — dùng cho Antigravity / client khác
+
+Worker có thêm `worker/openai_bridge.js`, biến Worker thành endpoint chuẩn OpenAI:
+
+| Route | Method | Ghi chú |
+|---|---|---|
+| `/v1/models` | GET | danh sách model (`thzefoy-vip`, `gemini-4-helium`, `groq-gpt-oss-120b`…) |
+| `/v1/chat/completions` | POST | OpenAI body → Gemini, hỗ trợ `stream`, `tools`, `tool_choice`, `response_format` |
+
+- Chain model: `GEMINI_PRIMARY` (mặc định `gemini-4-helium`) → `GEMINI_CHAIN` (env, phẩy) → Gemimi lỗi 429/404/5xx → fallback Groq `GROQ_FALLBACK_MODEL`.
+- Upload `openai_bridge.js` **cùng thư mục** với `worker.js` (Worker ES module import tương đối).
+- Test offline: `node --test worker/bridge.test.mjs worker/worker.e2e.test.mjs`
+
+```bash
+curl -s "$WORKER/v1/chat/completions" -H 'Content-Type: application/json' \
+  -d '{"model":"thzefoy-vip","stream":true,"messages":[{"role":"user","content":"ping"}]}'
+```

@@ -9,6 +9,8 @@
  *   - ALLOWED_ORIGIN  (Tuy chon): Vi du "https://thuyenelyza.github.io" (bo trong = cho phep moi domain)
  */
 
+import { handleChat, listModels } from './openai_bridge.js';
+
 const GEMINI_BASE = 'https://generativelanguage.googleapis.com/v1beta/models/';
 const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
 const MODEL_RE = /^[a-zA-Z0-9._-]+$/;
@@ -180,6 +182,7 @@ export default {
         {
           ok: true,
           service: 'thzefoy-ai-team',
+          openaiCompatible: '/v1/chat/completions',
           gemini: Boolean(env.GEMINI_API_KEY && env.GEMINI_API_KEY.trim()),
           groq: Boolean(env.GROQ_API_KEY && env.GROQ_API_KEY.trim()),
           webFetch: true,
@@ -193,8 +196,27 @@ export default {
       return jsonResponse({ error: 'Origin not allowed' }, 403, originCheck.headerValue);
     }
 
+    // GET /v1/models -> danh sach model OpenAI-compatible
+    if (url.pathname === '/v1/models' && request.method === 'GET') {
+      return jsonResponse(listModels(), 200, originCheck.headerValue);
+    }
+
     if (request.method !== 'POST') {
       return jsonResponse({ error: 'Method not allowed' }, 405, originCheck.headerValue);
+    }
+
+    // POST /v1/chat/completions -> cầu OpenAI-compatible (Gemini 4 + Groq fallback)
+    if (url.pathname === '/v1/chat/completions') {
+      let payload;
+      try {
+        payload = await request.json();
+      } catch (_) {
+        return jsonResponse({ error: { message: 'Body JSON khong hop le' } }, 400, originCheck.headerValue);
+      }
+      return handleChat(payload, env, {
+        cors: corsHeaders(originCheck.headerValue),
+        fetch: (...args) => fetch(...args),
+      });
     }
 
     // POST /fetch-url -> Tu kiem tra web khong vuong CORS
