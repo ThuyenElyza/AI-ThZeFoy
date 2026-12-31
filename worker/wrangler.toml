@@ -1,0 +1,7 @@
+name = "sieu-ai-proxy"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+# Bo comment dong duoi de chi cho phep trang GitHub Pages cua ban goi Worker:
+# ALLOWED_ORIGIN = "https://thuyenelyza.github.io"

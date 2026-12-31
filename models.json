@@ -1,0 +1,679 @@
+{
+  "project": "SIEU AI",
+  "version": "2.1-secure",
+  "updated": "2026-12-31",
+  "proxy_url": "",
+  "default_engine": "auto",
+  "engines": {
+    "auto": {
+      "label": "Tu dong",
+      "chain": "gemini -> groq"
+    },
+    "gemini": {
+      "label": "Gemini 4",
+      "primary": "gemini-4-helium"
+    },
+    "gemini_lite": {
+      "label": "Gemini 3.5 Lite",
+      "primary": "gemini-3.5-flash-lite"
+    },
+    "groq": {
+      "label": "Groq 120B",
+      "primary": "openai/gpt-oss-120b"
+    }
+  },
+  "gemini_chain": [
+    "gemini-4-helium",
+    "gemini-4-hydrogen",
+    "gemini-3.8-flash",
+    "gemini-3.7-flash",
+    "gemini-3.5-flash-lite",
+    "gemini-3-flash-preview",
+    "gemini-2.5-flash",
+    "gemini-flash-latest"
+  ],
+  "gemini_lite_chain": [
+    "gemini-3.5-flash-lite",
+    "gemini-3-flash-preview",
+    "gemini-2.5-flash-lite",
+    "gemini-flash-lite-latest",
+    "gemini-4-hydrogen"
+  ],
+  "groq_chain": [
+    "openai/gpt-oss-120b",
+    "openai/gpt-oss-20b",
+    "qwen/qwen3.8-27b",
+    "llama-3.3-70b-versatile",
+    "llama-3.1-8b-instant"
+  ],
+  "gemini_4_family": [
+    {
+      "id": "gemini-4-helium",
+      "note": "model chinh, da test 200 OK"
+    },
+    {
+      "id": "gemini-4-hydrogen",
+      "note": "du phong, hay 503"
+    },
+    {
+      "id": "gemini-4-neon",
+      "note": "429 tren goi mien phi"
+    },
+    {
+      "id": "gemini-4-carbon",
+      "note": "429 tren goi mien phi"
+    },
+    {
+      "id": "gemini-4-argon",
+      "note": "404 - da dong voi nguoi dung moi"
+    }
+  ],
+  "timeouts_ms": {
+    "gemini_idle": 30000,
+    "gemini_total": 150000,
+    "groq": 60000
+  },
+  "features": {
+    "streaming": true,
+    "thinking_suppressed": true,
+    "history_turns": 40,
+    "max_tokens": 8192,
+    "quota": "unlimited",
+    "link_unlock": false
+  },
+  "gemini_models_available": [
+    {
+      "id": "antigravity-preview-05-2026",
+      "displayName": "Antigravity Agent Preview",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 65536,
+      "methods": [
+        "generateContent",
+        "countTokens"
+      ]
+    },
+    {
+      "id": "antigravity-preview-09-2026",
+      "displayName": "Antigravity Agent Preview",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 65536,
+      "methods": [
+        "generateContent",
+        "countTokens"
+      ]
+    },
+    {
+      "id": "antigravity-preview-latest",
+      "displayName": "Antigravity Agent Preview Latest",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 65536,
+      "methods": [
+        "generateContent",
+        "countTokens"
+      ]
+    },
+    {
+      "id": "deep-research-max-preview-04-2026",
+      "displayName": "Deep Research Max Preview (Apr-21-2026)",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 65536,
+      "methods": [
+        "generateContent",
+        "countTokens"
+      ]
+    },
+    {
+      "id": "deep-research-preview-04-2026",
+      "displayName": "Deep Research Preview (Apr-21-2026)",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 65536,
+      "methods": [
+        "generateContent",
+        "countTokens"
+      ]
+    },
+    {
+      "id": "gemini-2.5-computer-use-preview-10-2025",
+      "displayName": "Gemini 2.5 Computer Use Preview 10-2025",
+      "inputTokenLimit": 131072,
+      "outputTokenLimit": 65536,
+      "methods": [
+        "generateContent",
+        "countTokens"
+      ]
+    },
+    {
+      "id": "gemini-2.5-flash",
+      "displayName": "Gemini 2.5 Flash",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 65536,
+      "methods": [
+        "generateContent",
+        "countTokens",
+        "createCachedContent",
+        "batchGenerateContent"
+      ]
+    },
+    {
+      "id": "gemini-2.5-flash-image",
+      "displayName": "Nano Banana",
+      "inputTokenLimit": 32768,
+      "outputTokenLimit": 32768,
+      "methods": [
+        "generateContent",
+        "countTokens",
+        "batchGenerateContent"
+      ]
+    },
+    {
+      "id": "gemini-2.5-flash-lite",
+      "displayName": "Gemini 2.5 Flash-Lite",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 65536,
+      "methods": [
+        "generateContent",
+        "countTokens",
+        "createCachedContent",
+        "batchGenerateContent"
+      ]
+    },
+    {
+      "id": "gemini-2.5-flash-preview-tts",
+      "displayName": "Gemini 2.5 Flash Preview TTS",
+      "inputTokenLimit": 8192,
+      "outputTokenLimit": 16384,
+      "methods": [
+        "countTokens",
+        "generateContent"
+      ]
+    },
+    {
+      "id": "gemini-2.5-pro",
+      "displayName": "Gemini 2.5 Pro",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 65536,
+      "methods": [
+        "generateContent",
+        "countTokens",
+        "createCachedContent",
+        "batchGenerateContent"
+      ]
+    },
+    {
+      "id": "gemini-2.5-pro-preview-tts",
+      "displayName": "Gemini 2.5 Pro Preview TTS",
+      "inputTokenLimit": 8192,
+      "outputTokenLimit": 16384,
+      "methods": [
+        "countTokens",
+        "generateContent",
+        "batchGenerateContent"
+      ]
+    },
+    {
+      "id": "gemini-3-flash-preview",
+      "displayName": "Gemini 3 Flash Preview",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 65536,
+      "methods": [
+        "generateContent",
+        "countTokens",
+        "createCachedContent",
+        "batchGenerateContent"
+      ]
+    },
+    {
+      "id": "gemini-3-pro-image",
+      "displayName": "Nano Banana Pro",
+      "inputTokenLimit": 131072,
+      "outputTokenLimit": 32768,
+      "methods": [
+        "generateContent",
+        "countTokens",
+        "batchGenerateContent"
+      ]
+    },
+    {
+      "id": "gemini-3-pro-image-preview",
+      "displayName": "Nano Banana Pro",
+      "inputTokenLimit": 131072,
+      "outputTokenLimit": 32768,
+      "methods": [
+        "generateContent",
+        "countTokens",
+        "batchGenerateContent"
+      ]
+    },
+    {
+      "id": "gemini-3.1-flash-image",
+      "displayName": "Nano Banana 2",
+      "inputTokenLimit": 65536,
+      "outputTokenLimit": 65536,
+      "methods": [
+        "generateContent",
+        "countTokens",
+        "batchGenerateContent"
+      ]
+    },
+    {
+      "id": "gemini-3.1-flash-image-preview",
+      "displayName": "Nano Banana 2",
+      "inputTokenLimit": 65536,
+      "outputTokenLimit": 65536,
+      "methods": [
+        "generateContent",
+        "countTokens",
+        "batchGenerateContent"
+      ]
+    },
+    {
+      "id": "gemini-3.1-flash-lite",
+      "displayName": "Gemini 3.1 Flash Lite",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 65536,
+      "methods": [
+        "generateContent",
+        "countTokens",
+        "createCachedContent",
+        "batchGenerateContent"
+      ]
+    },
+    {
+      "id": "gemini-3.1-flash-lite-image",
+      "displayName": "Nano Banana 2 Lite",
+      "inputTokenLimit": 65536,
+      "outputTokenLimit": 65536,
+      "methods": [
+        "generateContent",
+        "countTokens",
+        "batchGenerateContent"
+      ]
+    },
+    {
+      "id": "gemini-3.1-flash-lite-preview",
+      "displayName": "Gemini 3.1 Flash Lite Preview",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 65536,
+      "methods": [
+        "generateContent",
+        "countTokens",
+        "createCachedContent",
+        "batchGenerateContent"
+      ]
+    },
+    {
+      "id": "gemini-3.1-flash-tts-preview",
+      "displayName": "Gemini 3.1 Flash TTS Preview",
+      "inputTokenLimit": 8192,
+      "outputTokenLimit": 16384,
+      "methods": [
+        "generateContent",
+        "countTokens",
+        "batchGenerateContent"
+      ]
+    },
+    {
+      "id": "gemini-3.1-pro-preview",
+      "displayName": "Gemini 3.1 Pro Preview",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 65536,
+      "methods": [
+        "generateContent",
+        "countTokens",
+        "createCachedContent",
+        "batchGenerateContent"
+      ]
+    },
+    {
+      "id": "gemini-3.1-pro-preview-customtools",
+      "displayName": "Gemini 3.1 Pro Preview Custom Tools",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 65536,
+      "methods": [
+        "generateContent",
+        "countTokens",
+        "createCachedContent",
+        "batchGenerateContent"
+      ]
+    },
+    {
+      "id": "gemini-3.5-flash",
+      "displayName": "Gemini 3.5 Flash",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 65536,
+      "methods": [
+        "generateContent",
+        "countTokens",
+        "createCachedContent",
+        "batchGenerateContent"
+      ]
+    },
+    {
+      "id": "gemini-3.5-flash-lite",
+      "displayName": "Gemini 3.5 Flash Lite",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 65536,
+      "methods": [
+        "generateContent",
+        "countTokens",
+        "createCachedContent",
+        "batchGenerateContent"
+      ]
+    },
+    {
+      "id": "gemini-3.5-transcribe",
+      "displayName": "Gemini 3.5 Transcribe",
+      "inputTokenLimit": 98304,
+      "outputTokenLimit": 32768,
+      "methods": [
+        "generateContent",
+        "countTokens"
+      ]
+    },
+    {
+      "id": "gemini-3.6-flash",
+      "displayName": "Gemini 3.6 Flash",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 65536,
+      "methods": [
+        "generateContent",
+        "countTokens",
+        "createCachedContent",
+        "batchGenerateContent"
+      ]
+    },
+    {
+      "id": "gemini-3.7-flash",
+      "displayName": "Gemini 3.7 Flash",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 65536,
+      "methods": [
+        "generateContent",
+        "countTokens",
+        "createCachedContent",
+        "batchGenerateContent"
+      ]
+    },
+    {
+      "id": "gemini-3.8-flash",
+      "displayName": "Gemini 3.8 Flash",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 65536,
+      "methods": [
+        "generateContent",
+        "countTokens",
+        "createCachedContent",
+        "batchGenerateContent"
+      ]
+    },
+    {
+      "id": "gemini-3.8-flash-lite-tts",
+      "displayName": "Gemini 3.8 Flash Lite TTS",
+      "inputTokenLimit": 8192,
+      "outputTokenLimit": 16384,
+      "methods": [
+        "generateContent",
+        "countTokens",
+        "batchGenerateContent"
+      ]
+    },
+    {
+      "id": "gemini-3.8-flash-tts",
+      "displayName": "Gemini 3.8 Flash TTS",
+      "inputTokenLimit": 8192,
+      "outputTokenLimit": 16384,
+      "methods": [
+        "generateContent",
+        "countTokens",
+        "batchGenerateContent"
+      ]
+    },
+    {
+      "id": "gemini-4-argon",
+      "displayName": "Gemini 4 Argon",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 32768,
+      "methods": [
+        "generateContent",
+        "countTokens",
+        "batchGenerateContent"
+      ]
+    },
+    {
+      "id": "gemini-4-carbon",
+      "displayName": "Gemini 4 Carbon",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 32768,
+      "methods": [
+        "generateContent",
+        "countTokens",
+        "batchGenerateContent"
+      ]
+    },
+    {
+      "id": "gemini-4-helium",
+      "displayName": "Gemini 4 Helium",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 65536,
+      "methods": [
+        "generateContent",
+        "countTokens",
+        "batchGenerateContent"
+      ]
+    },
+    {
+      "id": "gemini-4-hydrogen",
+      "displayName": "Gemini 4 Hydrogen",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 65536,
+      "methods": [
+        "generateContent",
+        "countTokens",
+        "batchGenerateContent"
+      ]
+    },
+    {
+      "id": "gemini-4-neon",
+      "displayName": "Gemini 4 Neon",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 65536,
+      "methods": [
+        "generateContent",
+        "countTokens",
+        "batchGenerateContent"
+      ]
+    },
+    {
+      "id": "gemini-flash-latest",
+      "displayName": "Gemini Flash Latest",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 65536,
+      "methods": [
+        "generateContent",
+        "countTokens",
+        "createCachedContent",
+        "batchGenerateContent"
+      ]
+    },
+    {
+      "id": "gemini-flash-lite-latest",
+      "displayName": "Gemini Flash-Lite Latest",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 65536,
+      "methods": [
+        "generateContent",
+        "countTokens",
+        "createCachedContent",
+        "batchGenerateContent"
+      ]
+    },
+    {
+      "id": "gemini-helium",
+      "displayName": "Gemini Helium",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 65536,
+      "methods": [
+        "generateContent",
+        "countTokens",
+        "batchGenerateContent"
+      ]
+    },
+    {
+      "id": "gemini-nano-banana-2.1",
+      "displayName": "Nano Banana 2.1",
+      "inputTokenLimit": 65536,
+      "outputTokenLimit": 65536,
+      "methods": [
+        "generateContent",
+        "countTokens",
+        "batchGenerateContent"
+      ]
+    },
+    {
+      "id": "gemini-nano-banana-3",
+      "displayName": "Nano Banana 3",
+      "inputTokenLimit": 131072,
+      "outputTokenLimit": 65536,
+      "methods": [
+        "generateContent",
+        "countTokens",
+        "batchGenerateContent"
+      ]
+    },
+    {
+      "id": "gemini-omni-1.1-flash",
+      "displayName": "Gemini Omni 1.1 Flash",
+      "inputTokenLimit": 131072,
+      "outputTokenLimit": 65536,
+      "methods": [
+        "generateContent",
+        "countTokens"
+      ]
+    },
+    {
+      "id": "gemini-omni-1.2-flash",
+      "displayName": "Gemini Omni 1.2 Flash",
+      "inputTokenLimit": 131072,
+      "outputTokenLimit": 65536,
+      "methods": [
+        "generateContent",
+        "countTokens"
+      ]
+    },
+    {
+      "id": "gemini-omni-flash-preview",
+      "displayName": "Gemini Omni Flash Preview",
+      "inputTokenLimit": 131072,
+      "outputTokenLimit": 65536,
+      "methods": [
+        "generateContent",
+        "countTokens"
+      ]
+    },
+    {
+      "id": "gemini-pro-latest",
+      "displayName": "Gemini Pro Latest",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 65536,
+      "methods": [
+        "generateContent",
+        "countTokens",
+        "createCachedContent",
+        "batchGenerateContent"
+      ]
+    },
+    {
+      "id": "gemini-robotics-er-2-preview",
+      "displayName": "Gemini Robotics-ER 2 Preview",
+      "inputTokenLimit": 131072,
+      "outputTokenLimit": 65536,
+      "methods": [
+        "generateContent",
+        "countTokens",
+        "createCachedContent",
+        "batchGenerateContent"
+      ]
+    },
+    {
+      "id": "gemini-transcribe-1",
+      "displayName": "Gemini Transcribe 1",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 262144,
+      "methods": [
+        "generateContent",
+        "countTokens"
+      ]
+    },
+    {
+      "id": "gemma-4-26b-a4b-it",
+      "displayName": "Gemma 4 26B A4B IT",
+      "inputTokenLimit": 262144,
+      "outputTokenLimit": 32768,
+      "methods": [
+        "generateContent",
+        "countTokens"
+      ]
+    },
+    {
+      "id": "gemma-4-31b-it",
+      "displayName": "Gemma 4 31B IT",
+      "inputTokenLimit": 262144,
+      "outputTokenLimit": 32768,
+      "methods": [
+        "generateContent",
+        "countTokens"
+      ]
+    },
+    {
+      "id": "lyria-3-clip-preview",
+      "displayName": "Lyria 3 Clip Preview",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 65536,
+      "methods": [
+        "generateContent",
+        "countTokens"
+      ]
+    },
+    {
+      "id": "lyria-3-pro-preview",
+      "displayName": "Lyria 3 Pro Preview",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 65536,
+      "methods": [
+        "generateContent",
+        "countTokens"
+      ]
+    },
+    {
+      "id": "lyria-3.5",
+      "displayName": "Lyria 3.5",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 65536,
+      "methods": [
+        "generateContent",
+        "countTokens"
+      ]
+    },
+    {
+      "id": "lyria-4",
+      "displayName": "Lyria 4",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 65536,
+      "methods": [
+        "generateContent",
+        "countTokens"
+      ]
+    },
+    {
+      "id": "nano-banana-pro-preview",
+      "displayName": "Nano Banana Pro",
+      "inputTokenLimit": 131072,
+      "outputTokenLimit": 32768,
+      "methods": [
+        "generateContent",
+        "countTokens",
+        "batchGenerateContent"
+      ]
+    }
+  ]
+}
